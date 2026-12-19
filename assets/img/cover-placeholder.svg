@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="cover-title cover-desc">
+  <title id="cover-title">项目封面占位图</title>
+  <desc id="cover-desc">当项目还没有上传封面图时显示的占位图。</desc>
+
+  <rect width="1200" height="750" fill="#e6e0d4"/>
+
+  <!-- 点阵装饰 -->
+  <g fill="#2f5d50" opacity="0.28">
+    <circle cx="1000" cy="132" r="4"/><circle cx="1036" cy="132" r="4"/><circle cx="1072" cy="132" r="4"/>
+    <circle cx="1000" cy="168" r="4"/><circle cx="1036" cy="168" r="4"/><circle cx="1072" cy="168" r="4"/>
+    <circle cx="1000" cy="204" r="4"/><circle cx="1036" cy="204" r="4"/><circle cx="1072" cy="204" r="4"/>
+    <circle cx="1000" cy="240" r="4"/><circle cx="1036" cy="240" r="4"/><circle cx="1072" cy="240" r="4"/>
+  </g>
+
+  <!-- 左侧拱形与圆 -->
+  <path d="M70 610V330c0-120 92-215 220-215s220 95 220 215v280z" fill="#f7f3ea" stroke="#1f2924" stroke-width="3"/>
+  <circle cx="290" cy="358" r="92" fill="#d8ad70"/>
+  <path d="M146 610V392" fill="none" stroke="#1f2924" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- 右侧拱形 -->
+  <path d="M520 610V330c0-120 92-215 220-215s220 95 220 215v280z" fill="#2f5d50"/>
+  <circle cx="740" cy="360" r="74" fill="#f7f3ea"/>
+  <circle cx="740" cy="360" r="34" fill="#d8ad70"/>
+
+  <!-- 地平线 -->
+  <path d="M70 610h1060" fill="none" stroke="#1f2924" stroke-width="3" stroke-linecap="round"/>
+
+  <text x="70" y="672" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="3" fill="#4d5a53">PROJECT COVER / 封面占位图</text>
+</svg>

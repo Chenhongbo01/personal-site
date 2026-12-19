@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笔记 · &lt;你的名字&gt;</title>
+  <meta name="description" content="&lt;你的名字&gt; 的学习笔记。">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- note.html?file=文件名.md 会由 pages.js 读取并渲染 -->
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/content.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/pages.js" defer></script>
+</head>
+<body data-page="note-detail" data-root="../">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-site="name">&lt;你的名字&gt;</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="index.html" aria-current="page">笔记</a>
+        <a href="../projects/index.html">项目</a>
+        <a href="../about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container container--narrow article-page">
+      <div class="article-top">
+        <a class="back-link" href="index.html">全部笔记</a>
+      </div>
+
+      <div id="note-state" class="content-slot" aria-live="polite">
+        <div class="state-box state-box--loading">
+          <span class="loading-mark" aria-hidden="true"></span>
+          <span>正在读取笔记…</span>
+        </div>
+      </div>
+
+      <article id="note-article" hidden>
+        <header class="article-header">
+          <p class="eyebrow">Note · 笔记</p>
+          <h1 class="article-title" id="note-title"></h1>
+          <div class="article-meta">
+            <time id="note-date"></time>
+            <div class="tag-list" id="note-tags" hidden></div>
+          </div>
+        </header>
+
+        <figure class="article-cover" id="note-cover" hidden>
+          <img id="note-cover-img" alt="" loading="eager" decoding="async">
+        </figure>
+
+        <!-- 正文：由 content.js 把 Markdown 转成安全的 HTML -->
+        <div class="prose" id="note-body"></div>
+
+        <footer class="article-footer">
+          <a class="btn btn--outline btn--small" href="index.html">返回笔记列表</a>
+        </footer>
+      </article>
+
+      <noscript>
+        <p class="noscript-note">笔记正文需要启用 JavaScript 才能从 GitHub 读取。</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span data-site="name">&lt;你的名字&gt;</span>
+          </a>
+          <p>记录学习，沉淀项目，也留下一点自己的思考。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="../index.html">首页</a>
+          <a href="index.html">笔记</a>
+          <a href="../projects/index.html">项目</a>
+          <a href="../about.html">关于</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>
+        <a class="footer-admin" href="../admin/index.html">管理后台</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

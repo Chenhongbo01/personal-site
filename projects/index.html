@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目 · &lt;你的名字&gt;</title>
+  <meta name="description" content="&lt;你的名字&gt; 做过的项目与作品。">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/content.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/pages.js" defer></script>
+</head>
+<body data-page="projects-list" data-root="../">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-site="name">&lt;你的名字&gt;</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../notes/index.html">笔记</a>
+        <a href="index.html" aria-current="page">项目</a>
+        <a href="../about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="projects-title">
+      <div class="container">
+        <p class="eyebrow">Projects · 项目</p>
+        <h1 id="projects-title">项目</h1>
+        <p class="page-lead">一些做过的小项目、练习和实验。每个项目都记录了从想法到落地的过程。</p>
+      </div>
+    </section>
+
+    <section class="page-body" aria-label="项目列表">
+      <div class="container">
+        <p class="page-count" id="projects-count" aria-live="polite"></p>
+        <div id="projects-list" class="content-slot" aria-live="polite">
+          <div class="state-box state-box--loading">
+            <span class="loading-mark" aria-hidden="true"></span>
+            <span>正在读取项目…</span>
+          </div>
+        </div>
+        <noscript>
+          <p class="noscript-note">项目列表需要启用 JavaScript 才能从 GitHub 读取。</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span data-site="name">&lt;你的名字&gt;</span>
+          </a>
+          <p>记录学习，沉淀项目，也留下一点自己的思考。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="../index.html">首页</a>
+          <a href="../notes/index.html">笔记</a>
+          <a href="index.html">项目</a>
+          <a href="../about.html">关于</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>
+        <a class="footer-admin" href="../admin/index.html">管理后台</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="avatar-title avatar-desc">
+  <title id="avatar-title">&lt;你的头像&gt;</title>
+  <desc id="avatar-desc">头像占位图，请替换为你自己的照片。</desc>
+
+  <rect width="800" height="1000" fill="#dfe7dd"/>
+
+  <!-- 背景装饰 -->
+  <circle cx="655" cy="175" r="58" fill="#d8ad70"/>
+  <circle cx="110" cy="262" r="18" fill="none" stroke="#2f5d50" stroke-width="3" opacity="0.45"/>
+  <circle cx="152" cy="345" r="8" fill="#2f5d50" opacity="0.35"/>
+  <path d="M86 132h112" fill="none" stroke="#2f5d50" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- 拱形背景 -->
+  <path d="M152 900V450c0-165 104-292 248-292s248 127 248 292v450z" fill="#f6f2e8" stroke="#1f2924" stroke-width="3"/>
+
+  <!-- 抽象人物剪影 -->
+  <circle cx="400" cy="420" r="96" fill="#1f2924"/>
+  <rect x="364" y="486" width="72" height="140" rx="34" fill="#1f2924"/>
+  <path d="M230 900V800c0-118 80-202 170-202s170 84 170 202v100z" fill="#2f5d50"/>
+
+  <!-- 底部提示 -->
+  <rect x="245" y="918" width="310" height="52" rx="26" fill="#fffdf8" stroke="#1f2924" stroke-width="2.5"/>
+  <text x="400" y="952" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="22" fill="#1f2924">&lt;你的头像&gt;</text>
+</svg>

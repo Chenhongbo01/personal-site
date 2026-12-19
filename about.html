@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · Chen Hongbo</title>
+  <meta name="description" content="关于 Chen Hongbo 与这个个人网站。">
+  <meta name="theme-color" content="#f5f2ea">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="about" data-root="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-site="name">&lt;你的名字&gt;</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes/index.html">笔记</a>
+        <a href="projects/index.html">项目</a>
+        <a href="about.html" aria-current="page">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow">About · 关于</p>
+        <h1 id="about-title">关于</h1>
+        <p class="page-lead">一些关于我、这个网站，以及我正在做的事。</p>
+      </div>
+    </section>
+
+    <section class="about-main" aria-label="个人介绍">
+      <div class="container about-grid">
+        <div class="about-prose">
+          <h2>你好，我是 <span data-site="name">&lt;你的名字&gt;</span>。</h2>
+          <p>你好，我是 Chen Hongbo，一名在校大学生。我正在学习电子电路、物理等工科课程，对编程、AI 工具和数字创作很感兴趣，喜欢把学到的东西整理成笔记。</p>
+          <p>这是我第一个用 AI 辅助搭建的个人站点。我想用它记录学习过程、整理做过的项目，也逼自己把学到的东西写明白——能写清楚，才算真学会了。</p>
+
+          <h2>这个网站</h2>
+          <p>这里是我的数字笔记本：<strong>笔记</strong>记录学习过程，<strong>项目</strong>沉淀做过的东西。内容会持续更新，希望这些文字对你有帮助。</p>
+          <p>网站用纯 HTML、CSS 和 JavaScript 搭建，没有使用前端框架；内容通过 Decap CMS 在线编辑，保存在 GitHub 仓库里，再由 Netlify 自动发布。</p>
+        </div>
+
+        <aside class="about-side" aria-label="个人资料卡片">
+          <div class="profile-card">
+            <img class="profile-card-avatar" data-site-avatar src="assets/img/avatar-placeholder.svg" alt="&lt;你的头像&gt;" width="800" height="1000">
+            <h2 data-site="name">&lt;你的名字&gt;</h2>
+            <p data-site="tagline">&lt;一句话介绍&gt;</p>
+            <div class="profile-links">
+              <a class="link-underline" href="mailto:&lt;你的邮箱&gt;" data-site-link="email" data-site="email">&lt;你的邮箱&gt;</a>
+              <a class="link-underline link-external" href="https://github.com/&lt;你的 GitHub 用户名&gt;" target="_blank" rel="noopener noreferrer" data-site-link="github">&lt;你的 GitHub 用户名&gt;</a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>本站技术栈</h3>
+            <div class="stack-tags">
+              <span>纯 HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Decap CMS</span>
+              <span>Netlify</span>
+              <span>GitHub</span>
+            </div>
+            <p>没有打包工具，也没有构建步骤。后台发布内容后，Netlify 会自动重新部署。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span data-site="name">&lt;你的名字&gt;</span>
+          </a>
+          <p>记录学习，沉淀项目，也留下一点自己的思考。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="index.html">首页</a>
+          <a href="notes/index.html">笔记</a>
+          <a href="projects/index.html">项目</a>
+          <a href="about.html">关于</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>
+        <a class="footer-admin" href="admin/index.html">管理后台</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
