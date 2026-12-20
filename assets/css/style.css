@@ -2445,6 +2445,10 @@ html[data-theme="dark"] .contact-band .btn:hover {
   background: var(--surface);
 }
 
+.book-card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .book-cover img {
   width: 100%;
   height: auto;

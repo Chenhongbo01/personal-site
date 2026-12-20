@@ -537,10 +537,13 @@ Decap 要求登录的 GitHub 账号对仓库有 push 权限。个人仓库用你
 
 ### 12.4 留言板与评论（Giscus）
 
-1. 在 GitHub 仓库 **Settings → Features** 勾选 **Discussions**；
-2. 到 <https://github.com/apps/giscus> 给这个仓库安装 Giscus App；
-3. 打开 <https://giscus.app> 生成配置，把 `repoId`、`categoryId`、`category` 填进 `config.js` 的 `giscus`，并把 `enabled` 改为 `true`；
-4. 填好后：笔记详情页底部出现评论区，`/guestbook.html` 出现留言板（两者按页面路径区分线程）；没配置时留言页会显示开启说明。
+当前状态：仓库的 **Discussions 已经开启**，`config.js` 的 `giscus` 已经填好 `repoId` / `categoryId`（Announcements 分类）。**还差最后一步：安装 Giscus App**（需要仓库管理员在 GitHub 网页上点一下）。
+
+1. 打开 <https://github.com/apps/giscus>，点 **Install**；
+2. 选择 **Only select repositories** → 选中 `Chenhongbo01/personal-site` → 点击 **Install**；
+3. 安装完成后刷新 `/guestbook.html`，就能看到留言框；笔记详情页底部也会出现评论区（两者按页面路径区分讨论线程）。
+
+如果以后想换分类或仓库，可到 <https://giscus.app> 重新生成 `repoId` / `categoryId` / `category` 填回 `config.js`。没配置或未安装 Giscus App 时，留言页会显示相应的提示。
 
 ### 12.5 RSS 自动更新
 

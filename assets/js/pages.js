@@ -593,8 +593,9 @@
           '★★★★★'.slice(0, entry.rating) + '☆☆☆☆☆'.slice(0, 5 - entry.rating) +
         '</span>'
       : '';
-    return '<article class="book-card">' +
-        '<div class="book-cover">' + coverImage(entry, false) + '</div>' +
+    var hasCover = Boolean(entry.coverUrl);
+    return '<article class="book-card' + (hasCover ? '' : ' book-card--text') + '">' +
+        (hasCover ? '<div class="book-cover">' + coverImage(entry, false) + '</div>' : '') +
         '<div class="book-body">' +
           '<div class="book-meta">' + timeHtml(entry) + rating + '</div>' +
           '<h2 class="book-title">' + esc(entry.title) + '</h2>' +
