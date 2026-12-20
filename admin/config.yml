@@ -60,6 +60,24 @@ collections:
         widget: string
         required: false
         hint: "可选。多个标签用英文逗号分隔，例如：前端, 学习笔记"
+      - label: 附件 PDF
+        name: attachments
+        widget: list
+        required: false
+        summary: "PDF：{{fields.title}}"
+        hint: "可选。点“添加一项”可挂多个 PDF，每个填一个标题并选择 PDF 文件，发布后页面会出现查看按钮。"
+        fields:
+          - label: 标题
+            name: title
+            widget: string
+            hint: "按钮上显示的名字，例如：模电复习资料"
+          - label: PDF 文件
+            name: file
+            widget: file
+            media_folder: "/files/uploads"
+            public_folder: "/files/uploads"
+            choose_url: false
+            hint: "选择本地 PDF 文件，单个文件不要超过 50 MB。"
 
   # ------------------------------------------------------------------------
   # 项目：保存在仓库 projects/ 目录，文件名形如 2026-12-19-项目名.md
@@ -95,3 +113,21 @@ collections:
         date_format: "YYYY-MM-DD"
         picker_utc: true
         default: "{{now}}"
+      - label: 附件 PDF
+        name: attachments
+        widget: list
+        required: false
+        summary: "PDF：{{fields.title}}"
+        hint: "可选。点“添加一项”可挂多个 PDF，每个填一个标题并选择 PDF 文件，发布后页面会出现查看按钮。"
+        fields:
+          - label: 标题
+            name: title
+            widget: string
+            hint: "按钮上显示的名字，例如：项目说明书"
+          - label: PDF 文件
+            name: file
+            widget: file
+            media_folder: "/files/uploads"
+            public_folder: "/files/uploads"
+            choose_url: false
+            hint: "选择本地 PDF 文件，单个文件不要超过 50 MB。"
