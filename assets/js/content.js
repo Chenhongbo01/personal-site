@@ -359,20 +359,62 @@
         var next = i + 1;
         while (next < lines.length && !lines[next].trim()) next++;
         if (next < lines.length && /^\s*-\s+/.test(lines[next])) {
-          var items = [];
-          i = next;
-          while (i < lines.length) {
-            var itemLine = lines[i];
-            if (!itemLine.trim()) {
+          // 先看第一项是不是“- 后面再缩进的子键”（对象列表，如附件 PDF）
+          var peek = next + 1;
+          while (peek < lines.length && !lines[peek].trim()) peek++;
+          var isObjectList = peek < lines.length &&
+            /^\s+[A-Za-z0-9_][A-Za-z0-9_-]*:/.test(lines[peek]);
+          if (isObjectList) {
+            var objItems = [];
+            i = next;
+            while (i < lines.length) {
+              var objLine = lines[i];
+              if (!objLine.trim()) { i++; continue; }
+              var objHead = objLine.match(/^\s*-\s+(.*)$/);
+              if (!objHead) break;
+              var obj = {};
+              // “- ”同一行可能直接带一个 key: value，也可能整行是空、子键在下一行缩进
+              var headRest = objHead[1].trim();
+              if (headRest) {
+                var headKv = headRest.match(/^([A-Za-z0-9_][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$/);
+                if (headKv) {
+                  obj[headKv[1]] = parseYamlScalar(headKv[2] || '');
+                } else {
+                  obj.value = parseYamlScalar(headRest);
+                }
+              }
+              var itemIndent = objLine.match(/^[ \t]*/)[0].length;
               i++;
-              continue;
+              while (i < lines.length) {
+                var subLine = lines[i];
+                if (!subLine.trim()) { i++; continue; }
+                var subIndent = subLine.match(/^[ \t]*/)[0].length;
+                if (subIndent <= itemIndent) break;
+                var subKv = subLine.match(/^\s+([A-Za-z0-9_][A-Za-z0-9_-]*):(?:[ \t]*(.*))?$/);
+                if (subKv) {
+                  obj[subKv[1]] = parseYamlScalar(subKv[2] || '');
+                }
+                i++;
+              }
+              objItems.push(obj);
             }
-            var itemMatch = itemLine.match(/^\s*-\s+(.*)$/);
-            if (!itemMatch) break;
-            items.push(parseYamlScalar(itemMatch[1]));
-            i++;
+            data[key] = objItems;
+          } else {
+            var items = [];
+            i = next;
+            while (i < lines.length) {
+              var itemLine = lines[i];
+              if (!itemLine.trim()) {
+                i++;
+                continue;
+              }
+              var itemMatch = itemLine.match(/^\s*-\s+(.*)$/);
+              if (!itemMatch) break;
+              items.push(parseYamlScalar(itemMatch[1]));
+              i++;
+            }
+            data[key] = items;
           }
-          data[key] = items;
         } else {
           data[key] = '';
           i++;
@@ -1051,7 +1093,31 @@
       entry.link = normalizeProjectLink(scalar(data.link));
     }
 
+    // 附件 PDF：后台 list 字段存成 [{title, file}, ...]，这里把仓库内文件路径转成可访问 URL
+    entry.attachments = resolveAttachments(data.attachments, file.path);
+
     return entry;
+  }
+
+  // 把 front matter 里的附件列表整理成 [{title, url}]，跳过缺文件的项
+  function resolveAttachments(raw, sourcePath) {
+    var result = [];
+    if (!raw) return result;
+    var list = Array.isArray(raw) ? raw : [raw];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item) continue;
+      var fileRef = typeof item === 'object' ? scalar(item.file) : scalar(item);
+      var title = typeof item === 'object' ? scalar(item.title) : '';
+      var url = resolveImageUrl(fileRef, sourcePath);
+      if (!url) continue;
+      if (!title) {
+        var name = String(fileRef).split('/').pop().split('?')[0];
+        title = name || '查看 PDF';
+      }
+      result.push({ title: title, url: url });
+    }
+    return result;
   }
 
   function compareEntries(a, b) {
