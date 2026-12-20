@@ -355,6 +355,29 @@
     return '<a class="btn btn--outline btn--small" href="' + esc(href) + '">' + esc(label) + '</a>';
   }
 
+  // 渲染附件 PDF 按钮列表：attachments 为 [{title, url}]，没有附件时隐藏整个区块
+  function renderAttachments(sectionEl, listEl, attachments) {
+    if (!sectionEl || !listEl) return;
+    var list = Array.isArray(attachments) ? attachments.filter(function (a) {
+      return a && a.url;
+    }) : [];
+    if (!list.length) {
+      sectionEl.hidden = true;
+      listEl.innerHTML = '';
+      return;
+    }
+    listEl.innerHTML = list.map(function (a) {
+      var label = a.title || '查看 PDF';
+      return '<a class="btn btn--outline btn--small attachment-item" href="' + esc(a.url) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="attachment-icon" aria-hidden="true">PDF</span>' +
+        '<span class="attachment-name">' + esc(label) + '</span>' +
+        '<span class="attachment-open" aria-hidden="true">↗</span>' +
+      '</a>';
+    }).join('');
+    sectionEl.hidden = false;
+  }
+
   // ------------------------------------------------------------------
   // 笔记详情页 note.html?file=xxx.md
   // ------------------------------------------------------------------
@@ -407,6 +430,7 @@
 
         byId('note-body').innerHTML = entry.html ||
           '<p class="muted">这篇笔记还没有正文。</p>';
+        renderAttachments(byId('note-attachments'), byId('note-attachment-list'), entry.attachments);
 
         stateEl.hidden = true;
         stateEl.innerHTML = '';
@@ -487,6 +511,8 @@
           actionsEl.hidden = true;
           linkEl.setAttribute('href', '#');
         }
+
+        renderAttachments(byId('project-attachments'), byId('project-attachment-list'), entry.attachments);
 
         stateEl.hidden = true;
         stateEl.innerHTML = '';
