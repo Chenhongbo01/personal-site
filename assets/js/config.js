@@ -71,13 +71,13 @@ window.SITE_CONFIG = {
     showContributions: true        // 贡献热力图来自 ghchart.rshah.org
   },
 
-  // ===== Giscus 评论（需先在仓库开启 Discussions 并到 giscus.app 生成，留空则不显示）=====
+  // ===== Giscus 评论 / 留言板（基于 GitHub Discussions，需安装 giscus App）=====
   giscus: {
-    enabled: false,
-    repo: "",            // 例如 "Chenhongbo01/personal-site"
-    repoId: "",          // giscus.app 生成的 data-repo-id
+    enabled: true,
+    repo: "Chenhongbo01/personal-site",
+    repoId: "R_kgDOWZldUQ",
     category: "Announcements",
-    categoryId: "",      // giscus.app 生成的 data-category-id
+    categoryId: "DIC_kwDOWZldUc4DN5J4",
     theme: "preferred_color_scheme"
   },
 

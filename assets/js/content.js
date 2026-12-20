@@ -100,6 +100,13 @@
       encodePath(path);
   }
 
+  // 站点自己（Netlify / 本地服务）就能提供仓库里的图片、PDF 等文件，
+  // 用同源地址比 raw.githubusercontent.com 更稳定（后者在部分网络下打不开）。
+  // 路径以站点根目录为基准，例如 images/uploads/a.jpg -> /images/uploads/a.jpg。
+  function siteFileUrl(path) {
+    return '/' + encodePath(String(path || '').replace(/^\/+/, ''));
+  }
+
   function apiUrl(path) {
     var repo = repoConfig();
     return API_ROOT + '/repos/' + encodeURIComponent(repo.owner) + '/' + encodeURIComponent(repo.name) +
@@ -154,6 +161,28 @@
   // 读取内容文件时把 404 转成更明确的提示。
   async function fetchText(url) {
     var response = await fetchWithTimeout(url);
+    if (response.status === 404) {
+      throw new ContentError('not-found', '可能还没有发布，或文件名发生了变化。请从列表页重新进入。');
+    }
+    if (!response.ok) {
+      throw apiError(response);
+    }
+    return response.text();
+  }
+
+  // 读取仓库里的 Markdown：先走 raw.githubusercontent.com，
+  // 如果它连不上（部分地区会被墙/不稳定），自动改用 GitHub API 的 raw 媒体类型读取。
+  async function fetchMarkdown(path) {
+    try {
+      return await fetchText(rawUrl(path));
+    } catch (error) {
+      if (error && error.code === 'not-found') throw error;
+      // 网络失败或 5xx/限流等：再试一次 API 通道
+    }
+    var url = apiUrl('contents/' + encodePath(path) + '?ref=' + encodeURIComponent(repoConfig().branch));
+    var response = await fetchWithTimeout(url, {
+      headers: { Accept: 'application/vnd.github.raw' }
+    });
     if (response.status === 404) {
       throw new ContentError('not-found', '可能还没有发布，或文件名发生了变化。请从列表页重新进入。');
     }
@@ -560,9 +589,9 @@
 
     var cleanPath = url.split('#')[0].split('?')[0];
     if (cleanPath.charAt(0) === '/') {
-      return rawUrl(joinRepoPath('', cleanPath.replace(/^\/+/, '')));
+      return siteFileUrl(joinRepoPath('', cleanPath.replace(/^\/+/, '')));
     }
-    return rawUrl(joinRepoPath(dirname(sourcePath), cleanPath));
+    return siteFileUrl(joinRepoPath(dirname(sourcePath), cleanPath));
   }
 
   function resolveLinkUrl(value) {
@@ -1143,7 +1172,7 @@
 
     var settled = await Promise.all(files.map(async function (file) {
       try {
-        var text = await fetchText(rawUrl(file.path));
+        var text = await fetchMarkdown(file.path);
         return buildEntry(collection, file, text);
       } catch (error) {
         if (window.console && console.warn) {
@@ -1177,7 +1206,7 @@
       throw new ContentError('not-found', '文件名无效，请从列表页重新进入。');
     }
     var path = meta.folder + '/' + fileName;
-    var text = await fetchText(rawUrl(path));
+    var text = await fetchMarkdown(path);
     return buildEntry(collection, { name: fileName, path: path }, text);
   }
 
