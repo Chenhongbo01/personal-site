@@ -64,6 +64,12 @@
         <!-- 简介：由 content.js 把 Markdown 转成安全的 HTML -->
         <div class="prose" id="project-body"></div>
 
+        <!-- 附件 PDF：由 pages.js 根据后台填写的附件列表渲染按钮 -->
+        <section class="attachments" id="project-attachments" hidden>
+          <h2 class="attachments-title">附件</h2>
+          <div class="attachment-list" id="project-attachment-list"></div>
+        </section>
+
         <footer class="article-footer">
           <a class="btn btn--outline btn--small" href="index.html">返回项目列表</a>
         </footer>
