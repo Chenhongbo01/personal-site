@@ -6,6 +6,24 @@
   <title>Chen Hongbo · 个人网站</title>
   <meta name="description" content="Chen Hongbo 的个人网站：学习笔记、项目作品与关于页面。">
   <meta name="theme-color" content="#f5f2ea">
+  <!-- 防闪：在样式加载前先按记忆/系统设定主题，避免暗色下先闪白 -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || '';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Open Graph / 分享卡片 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chen Hongbo · 个人网站">
+  <meta property="og:description" content="记录学习，也记录创造。学习笔记、项目作品与关于页面。">
+  <meta property="og:url" content="https://we-come.netlify.app/">
+  <meta property="og:site_name" content="Chen Hongbo">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="笔记 RSS" href="feed.xml">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
   <!-- 加载顺序不能乱：config -> content -> site -> pages -->
@@ -27,6 +45,7 @@
         <a href="index.html" aria-current="page">首页</a>
         <a href="notes/index.html">笔记</a>
         <a href="projects/index.html">项目</a>
+        <a href="now.html">现在</a>
         <a href="about.html">关于</a>
       </nav>
     </div>
@@ -66,6 +85,28 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 技能展示区（由 config.js 的 skills 渲染，留空自动隐藏） -->
+    <section class="section" id="home-skills" aria-labelledby="home-skills-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Skills · 技能</p>
+            <h2 id="home-skills-title">我会什么</h2>
+          </div>
+        </div>
+        <div id="skills-grid" class="skills-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 简历下载（config.js 的 resumePdf 填了才显示） -->
+    <section class="section" id="home-resume" hidden>
+      <div class="container">
+        <a id="resume-btn" class="btn btn--outline resume-btn" href="#" target="_blank" rel="noopener noreferrer">
+          下载简历 PDF
+        </a>
       </div>
     </section>
 
@@ -113,6 +154,33 @@
       </div>
     </section>
 
+    <!-- GitHub 动态（公开 API，由 pages.js 渲染，关闭则隐藏） -->
+    <section class="section section--tint" id="home-github" aria-labelledby="home-github-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">GitHub · 动态</p>
+            <h2 id="home-github-title">GitHub 上的最近项目</h2>
+          </div>
+          <a class="text-link" id="github-profile-link" href="#" target="_blank" rel="noopener noreferrer">访问主页</a>
+        </div>
+        <div id="github-widget" class="github-widget" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 时间线（经历/获奖，由 config.js 的 timeline 渲染，留空自动隐藏） -->
+    <section class="section" id="home-timeline" aria-labelledby="home-timeline-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Timeline · 经历</p>
+            <h2 id="home-timeline-title">时间线</h2>
+          </div>
+        </div>
+        <div id="timeline-list" class="timeline" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- 联系区块 -->
     <section class="contact-band" aria-labelledby="home-contact-title">
       <div class="container contact-inner">
@@ -142,8 +210,14 @@
           <a href="index.html">首页</a>
           <a href="notes/index.html">笔记</a>
           <a href="projects/index.html">项目</a>
+          <a href="now.html">现在</a>
           <a href="about.html">关于</a>
+          <a href="feed.xml">RSS</a>
         </nav>
+      </div>
+      <div class="site-stats" id="busuanzi-stats" hidden>
+        <span>本站访问 <span id="busuanzi_value_site_pv">–</span> 次</span>
+        <span>访客 <span id="busuanzi_value_site_uv">–</span> 人</span>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>

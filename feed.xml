@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Chen Hongbo · 学习笔记</title>
+    <link>https://we-come.netlify.app/notes/index.html</link>
+    <atom:link href="https://we-come.netlify.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Chen Hongbo 的学习笔记，内容持续更新。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>2026-12-20T00:00:00+08:00</lastBuildDate>
+    <!--
+      说明：这是一个静态 RSS 入口。笔记条目由仓库 notes/ 目录的 Markdown 生成；
+      本文件保留订阅地址，订阅器可通过此 URL 订阅。
+    -->
+  </channel>
+</rss>
