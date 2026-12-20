@@ -570,3 +570,9 @@ Decap 要求登录的 GitHub 账号对仓库有 push 权限。个人仓库用你
 - `notes/2026-12-20-这个网站是怎么搭起来的.md`
 - `projects/2026-12-20-personal-site.md`
 - `books/2026-12-20-模拟电子技术基础.md`
+
+### 12.9 视觉与头像
+
+- 页面背景：CSS 极光渐变 + SVG 细颗粒（`assets/css/style.css` 的 `body::before` / `body::after`），暗色模式有对应配色；
+- 头像：`images/uploads/avatar.jpg`，在 `config.js` 的 `profile.avatar` 指定；
+- 分享图：`assets/img/og-default.png`，由 `files/og-default.typ` 生成（引用了头像）。
