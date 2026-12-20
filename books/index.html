@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>书架 · &lt;你的名字&gt;</title>
+  <meta name="description" content="&lt;你的名字&gt; 的书架：读过的书、评分和读后感。">
+  <meta name="theme-color" content="#f5f2ea">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || '';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="书架 · 个人网站">
+  <meta property="og:description" content="读过的书、评分和读后感。">
+  <meta property="og:url" content="https://we-come.netlify.app/books/index.html">
+  <meta property="og:image" content="https://we-come.netlify.app/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="笔记 RSS" href="../feed.xml">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/content.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/pages.js" defer></script>
+</head>
+<body data-page="books-list" data-root="../">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-site="name">&lt;你的名字&gt;</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="../index.html">首页</a>
+        <a href="../notes/index.html">笔记</a>
+        <a href="../projects/index.html">项目</a>
+        <a href="index.html" aria-current="page">书架</a>
+        <a href="../now.html">现在</a>
+        <a href="../guestbook.html">留言</a>
+        <a href="../about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="books-title">
+      <div class="container">
+        <p class="eyebrow">Books · 书架</p>
+        <h1 id="books-title">书架</h1>
+        <p class="page-lead">读过的书，以及一点读后感。评分和读后感都来自我自己的阅读体验。</p>
+      </div>
+    </section>
+
+    <section class="page-body" aria-label="书架列表">
+      <div class="container">
+        <div class="list-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="books-search" placeholder="搜索书名、作者、读后感…" aria-label="搜索书架">
+          </div>
+          <div class="filter-tags" id="books-filters" aria-label="按标签筛选"></div>
+          <label class="sort-control">
+            <span>排序</span>
+            <select id="books-sort" aria-label="排序方式">
+              <option value="new">最新在前</option>
+              <option value="old">最早在前</option>
+            </select>
+          </label>
+        </div>
+        <p class="page-count" id="books-count" aria-live="polite"></p>
+        <div id="books-list" class="content-slot" aria-live="polite">
+          <div class="state-box state-box--loading">
+            <span class="loading-mark" aria-hidden="true"></span>
+            <span>正在读取书架…</span>
+          </div>
+        </div>
+        <noscript>
+          <p class="noscript-note">书架需要启用 JavaScript 才能从 GitHub 读取。</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span data-site="name">&lt;你的名字&gt;</span>
+          </a>
+          <p>记录学习，沉淀项目，也留下一点自己的思考。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="../index.html">首页</a>
+          <a href="../notes/index.html">笔记</a>
+          <a href="../projects/index.html">项目</a>
+          <a href="index.html">书架</a>
+          <a href="../books/index.html">书架</a>
+          <a href="../now.html">现在</a>
+          <a href="../guestbook.html">留言</a>
+          <a href="../about.html">关于</a>
+          <a href="../feed.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>
+        <a class="footer-admin" href="../admin/index.html">管理后台</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

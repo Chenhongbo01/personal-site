@@ -505,3 +505,65 @@ Decap 要求登录的 GitHub 账号对仓库有 push 权限。个人仓库用你
 - [ ] 打开 `https://<你的 Netlify 域名>/admin/` 能用 GitHub 登录；
 - [ ] 在后台发布一篇测试笔记和一个测试项目，等待 Netlify 部署后刷新网站，列表和详情都能看到；
 - [ ] 如需长期维护：记住 `config.js` 与 `admin/config.yml` 的仓库信息必须一致，后台内容是直接改 GitHub 仓库的。
+---
+
+## 12. 2026-12 新增功能与维护说明
+
+### 12.1 一次性内容（改 `assets/js/config.js`）
+
+- **技能区**：`skills` 数组，每组 `{ title, items: [...] }`，留空自动隐藏；
+- **时间线**：`timeline` 数组，`{ date, title, detail }`，留空自动隐藏；
+- **现在在做**：`now` 数组，显示在 `/now.html`；
+- **简历下载**：`resumePdf` 填仓库内 PDF 路径（当前为 `files/uploads/resume.pdf`）；
+  - 简历源文件是 `files/resume.typ`（Typst），改完后运行：
+    `typst compile files/resume.typ files/uploads/resume.pdf`；
+  - 也可以在后台或 GitHub 网页上传新的 PDF 覆盖 `files/uploads/resume.pdf`；
+- **站点地址**：`siteUrl` 用于 Open Graph、RSS 等绝对链接，换成自己的域名时记得同步改；
+- **GitHub 动态**：`githubWidget.limit` 控制仓库数量，`githubWidget.featured` 是固定在最前面的仓库名，`showContributions` 控制贡献热力图（图来自 ghchart.rshah.org，属于第三方服务）。
+
+### 12.2 书架（后台新集合）
+
+- `books/` 目录保存每本书的 Markdown，后台“书架”集合可以新建；
+- 字段：书名、作者、评分（1–5 星）、日期、封面、标签、读后感；
+- 列表页 `books/index.html` 直接展示封面、评分与读后感，支持搜索、标签筛选、日期排序。
+
+### 12.3 笔记 / 项目列表
+
+- **标签筛选**：笔记和项目都有；项目需在后台填写“标签”字段（英文逗号分隔）；
+- **全文搜索**：搜索标题、正文（Markdown 原文）、摘要和标签；
+- **排序**：最新在前 / 最早在前；
+- **上/下一篇**：笔记详情页自动根据日期排序生成；
+- **分类**：目前用“标签”承担分类的作用。
+
+### 12.4 留言板与评论（Giscus）
+
+1. 在 GitHub 仓库 **Settings → Features** 勾选 **Discussions**；
+2. 到 <https://github.com/apps/giscus> 给这个仓库安装 Giscus App；
+3. 打开 <https://giscus.app> 生成配置，把 `repoId`、`categoryId`、`category` 填进 `config.js` 的 `giscus`，并把 `enabled` 改为 `true`；
+4. 填好后：笔记详情页底部出现评论区，`/guestbook.html` 出现留言板（两者按页面路径区分线程）；没配置时留言页会显示开启说明。
+
+### 12.5 RSS 自动更新
+
+- `scripts/build-feed.mjs` 读取 `notes/*.md` 生成 `feed.xml`；
+- `.github/workflows/update-feed.yml` 在 `main` 分支的 `notes/**` 变化后自动运行并提交 `feed.xml`；
+- 本地手动生成：`node scripts/build-feed.mjs`。
+
+### 12.6 SEO 与分享卡片
+
+- 所有页面都有 `og:title` / `og:description` / `og:image` / `twitter:card`；
+- 默认分享图是 `assets/img/og-default.png`（源文件 `files/og-default.typ`，1200×630）；
+- 笔记/项目详情页会用文章标题、摘要和封面图动态更新这些 meta（`pages.js` 的 `applyEntryMeta`）。
+
+### 12.7 通用交互
+
+- 暗色模式（按钮在页头右侧，选择存在 localStorage，并同步 Giscus 配色）；
+- 移动端菜单（≤640px 时导航收进右上角按钮）；
+- 回到顶部按钮、图片懒加载、平滑滚动、404 页面、不蒜子统计、RSS 入口。
+
+### 12.8 示例内容
+
+仓库里附带了三条示例，方便看效果，可在后台直接修改或删除：
+
+- `notes/2026-12-20-这个网站是怎么搭起来的.md`
+- `projects/2026-12-20-personal-site.md`
+- `books/2026-12-20-模拟电子技术基础.md`

@@ -118,11 +118,63 @@
     // 页脚年份
     setText('[data-year]', String(new Date().getFullYear()));
 
-    // 暗色模式 / 回到顶部 / 平滑滚动
+    // 暗色模式 / 移动端菜单 / 回到顶部 / 平滑滚动
     initTheme();
+    initMobileNav();
     initBackToTop();
     initBusuanzi();
     initLazyImages();
+  }
+
+  // ------------------------------------------------------------------
+  // 页头右侧控制区（暗色切换 + 移动端菜单按钮）
+  // ------------------------------------------------------------------
+  function ensureHeaderControls() {
+    var header = document.querySelector('.header-inner');
+    if (!header) return null;
+    var controls = header.querySelector('.nav-controls');
+    if (!controls) {
+      controls = document.createElement('div');
+      controls.className = 'nav-controls';
+      header.appendChild(controls);
+    }
+    return controls;
+  }
+
+  // ------------------------------------------------------------------
+  // 移动端菜单：小屏下把导航收进一个按钮
+  // ------------------------------------------------------------------
+  function initMobileNav() {
+    var header = document.querySelector('.header-inner');
+    var nav = header && header.querySelector('.site-nav');
+    var controls = ensureHeaderControls();
+    if (!header || !nav || !controls) return;
+    if (controls.querySelector('.nav-toggle')) return;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-toggle';
+    btn.setAttribute('aria-label', '打开菜单');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    }
+
+    btn.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('is-open'));
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
+    });
+
+    controls.appendChild(btn);
   }
 
   // ------------------------------------------------------------------
@@ -171,15 +223,23 @@
     } else {
       root.removeAttribute('data-theme');
     }
+    var isDark = theme === 'dark' ||
+      (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     var toggle = document.querySelector('.theme-toggle');
     if (toggle) {
-      var isDark = theme === 'dark' ||
-        (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
       toggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到暗色模式');
       toggle.innerHTML = isDark
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
     }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#161a18' : '#f5f2ea');
+    // 同步 Giscus 评论区的配色
+    document.querySelectorAll('iframe.giscus-frame').forEach(function (frame) {
+      try {
+        frame.contentWindow.postMessage({ giscus: { setConfig: { theme: isDark ? 'dark' : 'light' } } }, 'https://giscus.app');
+      } catch (error) {}
+    });
   }
 
   function initTheme() {
@@ -193,23 +253,25 @@
       });
     }
 
-    // 在页头导航末尾注入切换按钮
-    var nav = document.querySelector('.site-nav');
-    if (nav && !document.querySelector('.theme-toggle')) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'theme-toggle';
-      btn.addEventListener('click', function () {
-        var current = getStoredTheme();
-        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var next = (current === 'dark' || (!current && systemDark)) ? 'light' : 'dark';
-        try {
-          localStorage.setItem('theme', next);
-        } catch (error) {}
-        applyTheme(next);
-      });
-      nav.appendChild(btn);
-      applyTheme(stored);
+    // 在页头右侧注入切换按钮
+    if (!document.querySelector('.theme-toggle')) {
+      var controls = ensureHeaderControls();
+      if (controls) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'theme-toggle';
+        btn.addEventListener('click', function () {
+          var current = getStoredTheme();
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var next = (current === 'dark' || (!current && systemDark)) ? 'light' : 'dark';
+          try {
+            localStorage.setItem('theme', next);
+          } catch (error) {}
+          applyTheme(next);
+        });
+        controls.appendChild(btn);
+        applyTheme(stored);
+      }
     }
   }
 

@@ -113,6 +113,11 @@ collections:
         date_format: "YYYY-MM-DD"
         picker_utc: true
         default: "{{now}}"
+      - label: 标签
+        name: tags
+        widget: string
+        required: false
+        hint: "可选。多个标签用英文逗号分隔，例如：网页, 练手项目"
       - label: 附件 PDF
         name: attachments
         widget: list
@@ -131,3 +136,55 @@ collections:
             public_folder: "/files/uploads"
             choose_url: false
             hint: "选择本地 PDF 文件，单个文件不要超过 50 MB。"
+
+  # ------------------------------------------------------------------------
+  # 书架：保存在仓库 books/ 目录，文件名形如 2026-12-20-书名.md
+  # ------------------------------------------------------------------------
+  - name: books
+    label: 书架
+    label_singular: 书
+    description: 读过的书、评分和读后感。
+    folder: books
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title, author]
+    fields:
+      - label: 书名
+        name: title
+        widget: string
+      - label: 作者
+        name: author
+        widget: string
+        required: false
+      - label: 评分
+        name: rating
+        widget: select
+        required: false
+        options:
+          - { label: "★★★★★ 5 分", value: "5" }
+          - { label: "★★★★☆ 4 分", value: "4" }
+          - { label: "★★★☆☆ 3 分", value: "3" }
+          - { label: "★★☆☆☆ 2 分", value: "2" }
+          - { label: "★☆☆☆☆ 1 分", value: "1" }
+      - label: 日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        picker_utc: true
+        default: "{{now}}"
+      - label: 封面
+        name: cover
+        widget: image
+        required: false
+      - label: 标签
+        name: tags
+        widget: string
+        required: false
+        hint: "可选。多个标签用英文逗号分隔，例如：电子, 教材"
+      - label: 读后感
+        name: body
+        widget: markdown
+        required: false

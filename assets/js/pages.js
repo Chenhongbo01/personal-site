@@ -139,6 +139,43 @@
     return '<time' + datetime + '>' + esc(entry.dateLabel || '日期未填写') + '</time>';
   }
 
+  // 搜索用：把标题、正文、摘要、标签、作者拼成一段小写文本（正文是 Markdown 原文）
+  function searchText(entry) {
+    return [
+      entry.title, entry.author, entry.excerpt, entry.content,
+      (entry.tags || []).join(' '), '作者 ' + (entry.author || '')
+    ].join(' ').toLowerCase();
+  }
+
+  function sortEntries(entries, order) {
+    return entries.slice().sort(function (a, b) {
+      if (a.timestamp === b.timestamp) return 0;
+      return order === 'old' ? a.timestamp - b.timestamp : b.timestamp - a.timestamp;
+    });
+  }
+
+  function tagListOf(entries) {
+    var set = {};
+    entries.forEach(function (e) {
+      (e.tags || []).forEach(function (t) { set[t] = true; });
+    });
+    return Object.keys(set).sort(function (a, b) { return a.localeCompare(b, 'zh-Hans-CN'); });
+  }
+
+  // 渲染标签筛选按钮，选中后回调 onSelect(tag)
+  function bindTagFilters(filterEl, tags, activeTag, onSelect) {
+    if (!filterEl) return;
+    filterEl.innerHTML = '<button class="filter-tag' + (!activeTag ? ' is-active' : '') + '" data-tag="">全部</button>' +
+      tags.map(function (t) {
+        return '<button class="filter-tag' + (activeTag === t ? ' is-active' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join('');
+    filterEl.querySelectorAll('.filter-tag').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        onSelect(btn.getAttribute('data-tag') || '');
+      });
+    });
+  }
+
   function coverImage(entry, eager) {
     var src = entry.coverUrl || PLACEHOLDER_COVER;
     var alt = entry.coverUrl ? '封面：' + entry.title : '封面占位图';
@@ -312,8 +349,9 @@
     var profileLink = byId('github-profile-link');
     if (profileLink) profileLink.setAttribute('href', 'https://github.com/' + user);
     var limit = Math.max(1, parseInt(cfg.limit, 10) || 3);
+    var featured = Array.isArray(cfg.featured) ? cfg.featured : [];
     box.innerHTML = loadingBox('正在读取 GitHub 公开仓库…');
-    fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?sort=updated&per_page=' + limit)
+    fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?sort=updated&per_page=100')
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -323,12 +361,53 @@
           box.innerHTML = '<p class="muted">暂时没有公开仓库。</p>';
           return;
         }
-        box.innerHTML = repos.slice(0, limit).map(function (r) {
+        // 想固定在最前面的仓库（config.js 的 githubWidget.featured），其余按最近更新排序
+        var byName = {};
+        repos.forEach(function (r) { byName[r.name] = r; });
+        var picks = [];
+        featured.forEach(function (name) { if (byName[name]) picks.push(byName[name]); });
+        repos.forEach(function (r) { if (picks.indexOf(r) === -1) picks.push(r); });
+        picks = picks.slice(0, limit);
+
+        // 语言分布：按各仓库的主语言计数（排除 fork）
+        var langs = {};
+        repos.forEach(function (r) {
+          if (!r.fork && r.language) langs[r.language] = (langs[r.language] || 0) + 1;
+        });
+        var langTotal = Object.keys(langs).reduce(function (s, k) { return s + langs[k]; }, 0);
+        var langHtml = '';
+        if (langTotal) {
+          var topLangs = Object.keys(langs).sort(function (a, b) { return langs[b] - langs[a]; }).slice(0, 6);
+          langHtml = '<div class="repo-block"><h3>语言分布</h3>' + topLangs.map(function (name) {
+            var pct = Math.round(langs[name] / langTotal * 100);
+            return '<div class="lang-row">' +
+              '<span class="lang-name">' + esc(name) + '</span>' +
+              '<span class="lang-bar"><span style="width:' + pct + '%"></span></span>' +
+              '<span class="lang-pct">' + pct + '%</span>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        var reposHtml = '<div class="repo-block"><h3>最近更新的仓库</h3>' + picks.map(function (r) {
           return '<a class="github-repo" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="repo-name">' + esc(r.name) + '</span>' +
+            '<span class="repo-title">' +
+              '<span class="repo-name">' + esc(r.name) + '</span>' +
+              (r.language ? '<span class="repo-lang">' + esc(r.language) + '</span>' : '') +
+              (r.stargazers_count ? '<span class="repo-stars">★ ' + r.stargazers_count + '</span>' : '') +
+            '</span>' +
             (r.description ? '<span class="repo-desc">' + esc(r.description) + '</span>' : '') +
           '</a>';
-        }).join('');
+        }).join('') + '</div>';
+
+        var contribHtml = cfg.showContributions === false ? '' :
+          '<div class="repo-block"><h3>贡献热力图</h3>' +
+            '<a href="https://github.com/' + encodeURIComponent(user) + '?tab=overview" target="_blank" rel="noopener noreferrer">' +
+              '<img class="contrib-chart" src="https://ghchart.rshah.org/2f5d50/' + encodeURIComponent(user) + '" alt="' + esc(user) + ' 的 GitHub 贡献热力图" loading="lazy" decoding="async">' +
+            '</a>' +
+            '<p class="contrib-note">图形来自 ghchart.rshah.org，数据来自 GitHub 公开贡献记录。</p>' +
+          '</div>';
+
+        box.innerHTML = langHtml + reposHtml + contribHtml;
       })
       .catch(function () {
         box.innerHTML = '<p class="muted">GitHub 动态暂时读取不到（可能是访问额度限制），稍后再试。</p>';
@@ -366,6 +445,7 @@
     var countEl = byId('notes-count');
     var searchEl = byId('notes-search');
     var filterEl = byId('notes-filters');
+    var sortEl = byId('notes-sort');
     var allEntries = [];
     var activeTag = '';
 
@@ -374,9 +454,10 @@
       var filtered = allEntries.filter(function (e) {
         if (activeTag && !(e.tags || []).some(function (t) { return t === activeTag; })) return false;
         if (!q) return true;
-        var hay = ((e.title || '') + ' ' + (e.excerpt || '') + ' ' + (e.tags || []).join(' ')).toLowerCase();
-        return hay.indexOf(q) !== -1;
+        // 全文搜索：标题、正文（Markdown 原文）、摘要、标签
+        return searchText(e).indexOf(q) !== -1;
       });
+      filtered = sortEntries(filtered, sortEl ? sortEl.value : 'new');
       if (countEl) {
         countEl.textContent = filtered.length
           ? '共 ' + filtered.length + ' 篇笔记' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
@@ -393,23 +474,10 @@
     }
 
     function buildFilters() {
-      if (!filterEl) return;
-      var tagSet = {};
-      allEntries.forEach(function (e) {
-        (e.tags || []).forEach(function (t) { tagSet[t] = true; });
-      });
-      var tags = Object.keys(tagSet).sort(function (a, b) { return a.localeCompare(b, 'zh-Hans-CN'); });
-      var html = '<button class="filter-tag' + (!activeTag ? ' is-active' : '') + '" data-tag="">全部</button>';
-      html += tags.map(function (t) {
-        return '<button class="filter-tag' + (activeTag === t ? ' is-active' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
-      }).join('');
-      filterEl.innerHTML = html;
-      filterEl.querySelectorAll('.filter-tag').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeTag = btn.getAttribute('data-tag') || '';
-          buildFilters();
-          applyFilter();
-        });
+      bindTagFilters(filterEl, tagListOf(allEntries), activeTag, function (tag) {
+        activeTag = tag;
+        buildFilters();
+        applyFilter();
       });
     }
 
@@ -437,6 +505,7 @@
     }
 
     if (searchEl) searchEl.addEventListener('input', applyFilter);
+    if (sortEl) sortEl.addEventListener('change', applyFilter);
     load();
   }
 
@@ -448,15 +517,19 @@
     var listEl = byId('projects-list');
     var countEl = byId('projects-count');
     var searchEl = byId('projects-search');
+    var filterEl = byId('projects-filters');
+    var sortEl = byId('projects-sort');
     var allEntries = [];
+    var activeTag = '';
 
     function applyFilter() {
       var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
       var filtered = allEntries.filter(function (e) {
+        if (activeTag && !(e.tags || []).some(function (t) { return t === activeTag; })) return false;
         if (!q) return true;
-        var hay = ((e.title || '') + ' ' + (e.excerpt || '')).toLowerCase();
-        return hay.indexOf(q) !== -1;
+        return searchText(e).indexOf(q) !== -1;
       });
+      filtered = sortEntries(filtered, sortEl ? sortEl.value : 'new');
       if (countEl) {
         countEl.textContent = filtered.length
           ? '共 ' + filtered.length + ' 个项目' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
@@ -465,13 +538,21 @@
       if (!filtered.length) {
         listEl.className = 'content-slot';
         listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关项目',
-          '换个关键词再看看。', '');
+          '换个关键词，或者清除标签筛选再看看。', '');
         return;
       }
       listEl.className = 'project-grid';
       listEl.innerHTML = filtered.map(function (entry) {
         return projectCardHtml(entry, 'h2');
       }).join('');
+    }
+
+    function buildFilters() {
+      bindTagFilters(filterEl, tagListOf(allEntries), activeTag, function (tag) {
+        activeTag = tag;
+        buildFilters();
+        applyFilter();
+      });
     }
 
     function load() {
@@ -489,6 +570,7 @@
           renderEmpty(listEl, 'projects');
           return;
         }
+        buildFilters();
         applyFilter();
       }).catch(function (error) {
         if (countEl) countEl.textContent = '';
@@ -497,6 +579,100 @@
     }
 
     if (searchEl) searchEl.addEventListener('input', applyFilter);
+    if (sortEl) sortEl.addEventListener('change', applyFilter);
+    load();
+  }
+
+  // ------------------------------------------------------------------
+  // 书架列表页（books/index.html）：卡片里直接展示读后感的 Markdown
+  // ------------------------------------------------------------------
+
+  function bookCardHtml(entry) {
+    var rating = entry.rating
+      ? '<span class="book-rating" aria-label="评分 ' + entry.rating + ' / 5">' +
+          '★★★★★'.slice(0, entry.rating) + '☆☆☆☆☆'.slice(0, 5 - entry.rating) +
+        '</span>'
+      : '';
+    return '<article class="book-card">' +
+        '<div class="book-cover">' + coverImage(entry, false) + '</div>' +
+        '<div class="book-body">' +
+          '<div class="book-meta">' + timeHtml(entry) + rating + '</div>' +
+          '<h2 class="book-title">' + esc(entry.title) + '</h2>' +
+          (entry.author ? '<p class="book-author">' + esc(entry.author) + '</p>' : '') +
+          tagsHtml(entry.tags) +
+          (entry.html ? '<div class="prose book-review">' + entry.html + '</div>' : '') +
+        '</div>' +
+      '</article>';
+  }
+
+  function initBooksList() {
+    var listEl = byId('books-list');
+    var countEl = byId('books-count');
+    var searchEl = byId('books-search');
+    var filterEl = byId('books-filters');
+    var sortEl = byId('books-sort');
+    var allEntries = [];
+    var activeTag = '';
+
+    function applyFilter() {
+      var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      var filtered = allEntries.filter(function (e) {
+        if (activeTag && !(e.tags || []).some(function (t) { return t === activeTag; })) return false;
+        if (!q) return true;
+        return searchText(e).indexOf(q) !== -1;
+      });
+      filtered = sortEntries(filtered, sortEl ? sortEl.value : 'new');
+      if (countEl) {
+        countEl.textContent = filtered.length
+          ? '共 ' + filtered.length + ' 本书' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
+          : '';
+      }
+      if (!filtered.length) {
+        listEl.className = 'content-slot';
+        listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关的书',
+          '换个关键词，或者清除标签筛选再看看。', '');
+        return;
+      }
+      listEl.className = 'book-list';
+      listEl.innerHTML = filtered.map(bookCardHtml).join('');
+    }
+
+    function buildFilters() {
+      bindTagFilters(filterEl, tagListOf(allEntries), activeTag, function (tag) {
+        activeTag = tag;
+        buildFilters();
+        applyFilter();
+      });
+    }
+
+    function load() {
+      if (!listEl) return;
+      if (countEl) countEl.textContent = '';
+      if (!SC.repoReady()) {
+        renderSetup(listEl);
+        return;
+      }
+      setLoading(listEl, '正在读取书架…');
+      SC.loadCollection('books').then(function (entries) {
+        allEntries = entries;
+        if (!entries.length) {
+          renderState(
+            listEl, 'empty', '暂无内容', '书架还是空的',
+            '登录后台，在“书架”里添加第一本书和你的读后感，发布后会自动出现在这里。',
+            '<a class="btn btn--primary btn--small" href="' + esc(ADMIN_URL) + '">去后台添加</a>'
+          );
+          return;
+        }
+        buildFilters();
+        applyFilter();
+      }).catch(function (error) {
+        if (countEl) countEl.textContent = '';
+        renderError(listEl, error, load);
+      });
+    }
+
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
+    if (sortEl) sortEl.addEventListener('change', applyFilter);
     load();
   }
 
@@ -515,6 +691,38 @@
   function siteName() {
     var profile = (window.SITE_CONFIG && window.SITE_CONFIG.profile) || {};
     return profile.name && !SC.isPlaceholder(profile.name) ? String(profile.name).trim() : '个人网站';
+  }
+
+  var DEFAULT_OG_IMAGE = 'assets/img/og-default.png';
+
+  function absoluteUrl(path) {
+    if (!path) return '';
+    if (/^https?:\/\//i.test(path)) return path;
+    var base = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || '';
+    if (!base) return path;
+    return String(base).replace(/\/+$/, '') + '/' + String(path).replace(/^\/+/, '');
+  }
+
+  function setMeta(selector, attr, value) {
+    var el = document.querySelector(selector);
+    if (!el || !value) return;
+    el.setAttribute(attr, value);
+  }
+
+  // 详情页动态写入标题 / 描述 / 分享卡片（Open Graph、Twitter），封面图有就用封面
+  function applyEntryMeta(entry, label) {
+    var title = entry.title + ' · ' + label + ' · ' + siteName();
+    var desc = entry.excerpt || entry.title;
+    var image = absoluteUrl(entry.coverUrl || (root + DEFAULT_OG_IMAGE));
+    document.title = title;
+    setMeta('meta[name="description"]', 'content', desc);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', desc);
+    setMeta('meta[property="og:image"]', 'content', image);
+    setMeta('meta[property="og:url"]', 'content', window.location.href);
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', desc);
+    setMeta('meta[name="twitter:image"]', 'content', image);
   }
 
   function fillDate(element, entry, style) {
@@ -594,7 +802,7 @@
 
       setLoading(stateEl, '正在读取笔记…');
       SC.loadEntry('notes', file).then(function (entry) {
-        document.title = entry.title + ' · 笔记 · ' + siteName();
+        applyEntryMeta(entry, '笔记');
 
         byId('note-title').textContent = entry.title;
         fillDate(byId('note-date'), entry, 'long');
@@ -661,16 +869,15 @@
     load();
   }
 
-  // Giscus 评论：只有 config.js 里 giscus 配置齐全时才加载
-  function loadGiscus() {
+  // Giscus：只有 config.js 里 giscus 配置齐全时才加载
+  function giscusConfigured() {
     var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.giscus) || {};
-    var section = byId('comments');
-    var box = byId('giscus-container');
-    if (!section || !box) return;
-    if (!cfg.repo || !cfg.repoId || !cfg.categoryId) {
-      section.hidden = true;
-      return;
-    }
+    return Boolean(cfg.repo && cfg.repoId && cfg.categoryId);
+  }
+
+  function mountGiscus(section, box, extra) {
+    var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.giscus) || {};
+    if (!section || !box || !giscusConfigured()) return false;
     section.hidden = false;
     box.innerHTML = '';
     var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -691,9 +898,36 @@
       crossorigin: 'anonymous',
       async: true
     };
+    if (extra) Object.keys(extra).forEach(function (k) { attrs[k] = extra[k]; });
     var s = document.createElement('script');
     Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
     box.appendChild(s);
+    return true;
+  }
+
+  // 笔记详情页的评论区
+  function loadGiscus() {
+    var section = byId('comments');
+    var box = byId('giscus-container');
+    if (!section || !box) return;
+    if (!mountGiscus(section, box)) section.hidden = true;
+  }
+
+  // 留言板页：用同一套 Giscus 配置，按页面路径区分留言线程
+  function initGuestbook() {
+    var section = byId('guestbook-section');
+    var box = byId('guestbook-container');
+    if (!section || !box) return;
+    if (!mountGiscus(section, box)) {
+      section.hidden = false;
+      box.innerHTML = stateBox(
+        'setup',
+        '待配置',
+        '留言板还没开启',
+        '留言板基于 Giscus（GitHub Discussions）。先在仓库开启 Discussions，到 <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">giscus.app</a> 生成 repoId / categoryId，再填进 <code>assets/js/config.js</code> 的 giscus 配置里。',
+        ''
+      );
+    }
   }
 
   // ------------------------------------------------------------------
@@ -727,7 +961,7 @@
 
       setLoading(stateEl, '正在读取项目…');
       SC.loadEntry('projects', file).then(function (entry) {
-        document.title = entry.title + ' · 项目 · ' + siteName();
+        applyEntryMeta(entry, '项目');
 
         byId('project-title').textContent = entry.title;
         fillDate(byId('project-date'), entry, 'long');
@@ -787,6 +1021,8 @@
     else if (page === 'now') initNow();
     else if (page === 'notes-list') initNotesList();
     else if (page === 'projects-list') initProjectsList();
+    else if (page === 'books-list') initBooksList();
+    else if (page === 'guestbook') initGuestbook();
     else if (page === 'note-detail') initNoteDetail();
     else if (page === 'project-detail') initProjectDetail();
   }

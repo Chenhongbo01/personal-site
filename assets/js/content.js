@@ -23,7 +23,9 @@
 
   var COLLECTIONS = {
     notes: { folder: 'notes', detailPage: 'note.html', label: '笔记' },
-    projects: { folder: 'projects', detailPage: 'project.html', label: '项目' }
+    projects: { folder: 'projects', detailPage: 'project.html', label: '项目' },
+    // 书架：只有列表页（books/index.html），卡片里直接展示读后感，没有单独的详情页
+    books: { folder: 'books', detailPage: '', label: '书' }
   };
 
   var repoExistsCache = null;
@@ -1082,12 +1084,18 @@
       timestamp: dateTimestamp(date),
       cover: cover,
       coverUrl: resolveImageUrl(cover, file.path),
-      tags: collection === 'notes' ? splitTags(data.tags) : [],
+      tags: splitTags(data.tags),
       content: content,
       html: renderMarkdown(content, { sourcePath: file.path }),
-      excerpt: excerpt(content, collection === 'notes' ? 110 : 95),
-      url: meta.detailPage + '?file=' + encodeURIComponent(file.name)
+      excerpt: excerpt(content, collection === 'notes' ? 110 : (collection === 'books' ? 160 : 95)),
+      url: meta.detailPage ? meta.detailPage + '?file=' + encodeURIComponent(file.name) : ''
     };
+
+    if (collection === 'books') {
+      entry.author = scalar(data.author).trim();
+      var rating = parseInt(scalar(data.rating), 10);
+      entry.rating = rating >= 1 && rating <= 5 ? rating : 0;
+    }
 
     if (collection === 'projects') {
       entry.link = normalizeProjectLink(scalar(data.link));

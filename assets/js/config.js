@@ -9,6 +9,9 @@
  * 后台登录不需要在这个文件里放任何密码或 Token，请不要把密钥写进来。
  */
 window.SITE_CONFIG = {
+  // 站点公开访问地址（用于 Open Graph / RSS 等需要绝对链接的地方，末尾不要加斜杠）
+  siteUrl: "https://we-come.netlify.app",
+
   // ===== GitHub 仓库信息（和 admin/config.yml 里的 repo 保持一致）=====
   repo: {
     owner: "Chenhongbo01",
@@ -38,29 +41,34 @@ window.SITE_CONFIG = {
   // ===== 技能展示区（首页，留空则不显示）=====
   // 每组一个分类，title 是分类名，items 是技能词列表
   skills: [
-    // { title: "编程语言", items: ["C", "Python", "JavaScript"] },
-    // { title: "电子与硬件", items: ["模拟电路", "示波器", "Arduino"] }
+    { title: "电子与电路", items: ["模拟电子技术", "电路分析", "Multisim"] },
+    { title: "编程与工具", items: ["C", "Python", "JavaScript", "Git"] },
+    { title: "语言", items: ["英语"] }
   ],
 
-  // ===== 简历 PDF 下载（先放按钮，PDF 以后再传）=====
+  // ===== 简历 PDF 下载 =====
   // resumePdf 填 PDF 在仓库里的路径，例如 "files/uploads/resume.pdf"；留空则按钮不显示
-  resumePdf: "",
+  resumePdf: "files/uploads/resume.pdf",
 
   // ===== 时间线（经历 / 获奖，留空则不显示）=====
   // date 填时间，title 填事件，detail 填说明
   timeline: [
-    // { date: "2026.09", title: "进入广东工业大学", detail: "开始大学生活。" }
+    { date: "2026.12", title: "搭建个人网站", detail: "用纯 HTML / CSS / JavaScript 搭建并上线，开始持续记录学习和项目。" },
+    { date: "2026.09", title: "进入广东工业大学", detail: "开始大学生活，学习电子电路、物理等工科课程。" }
   ],
 
   // ===== /now 当前在做（留空则不显示）=====
   now: [
-    // { title: "正在学习", detail: "模拟电子技术、固体物理。" }
+    { title: "学习模拟电子技术", detail: "配合《模拟电子技术基础（第六版）》学习半导体器件与放大电路。" },
+    { title: "搭建个人网站", detail: "持续完善这个网站，把笔记和项目整理进来。" }
   ],
 
-  // ===== GitHub 动态（首页置顶仓库，留空或 false 则不显示）=====
+  // ===== GitHub 动态（公开仓库 + 语言分布 + 贡献热力图，关闭则隐藏）=====
   githubWidget: {
     enabled: true,
-    limit: 3
+    limit: 3,
+    featured: ["personal-site"],   // 固定在首页最前面的仓库名；留空则按最近更新排序
+    showContributions: true        // 贡献热力图来自 ghchart.rshah.org
   },
 
   // ===== Giscus 评论（需先在仓库开启 Discussions 并到 giscus.app 生成，留空则不显示）=====

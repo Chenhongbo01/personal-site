@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言 · &lt;你的名字&gt;</title>
+  <meta name="description" content="给 &lt;你的名字&gt; 的个人网站留句话。">
+  <meta name="theme-color" content="#f5f2ea">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || '';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="留言 · 个人网站">
+  <meta property="og:description" content="路过的话，留一句话吧。">
+  <meta property="og:url" content="https://we-come.netlify.app/guestbook.html">
+  <meta property="og:image" content="https://we-come.netlify.app/assets/img/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="笔记 RSS" href="feed.xml">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/pages.js" defer></script>
+</head>
+<body data-page="guestbook" data-root="">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span data-site="name">&lt;你的名字&gt;</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="notes/index.html">笔记</a>
+        <a href="projects/index.html">项目</a>
+        <a href="books/index.html">书架</a>
+        <a href="now.html">现在</a>
+        <a href="guestbook.html" aria-current="page">留言</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head" aria-labelledby="guestbook-title">
+      <div class="container">
+        <p class="eyebrow">Guestbook · 留言板</p>
+        <h1 id="guestbook-title">留一句话吧</h1>
+        <p class="page-lead">路过这里的话，可以留个言。留言基于 GitHub Discussions，登录 GitHub 后即可发布，我会看到的。</p>
+      </div>
+    </section>
+
+    <section class="page-body" aria-label="留言板">
+      <div class="container container--narrow">
+        <section class="giscus-section" id="guestbook-section" hidden>
+          <h2>留言</h2>
+          <div id="guestbook-container"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span data-site="name">&lt;你的名字&gt;</span>
+          </a>
+          <p>记录学习，沉淀项目，也留下一点自己的思考。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="index.html">首页</a>
+          <a href="notes/index.html">笔记</a>
+          <a href="projects/index.html">项目</a>
+          <a href="books/index.html">书架</a>
+          <a href="now.html">现在</a>
+          <a href="guestbook.html">留言</a>
+          <a href="about.html">关于</a>
+          <a href="feed.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> <span data-site="name">&lt;你的名字&gt;</span> · 用 HTML / CSS / JS 手工搭建</span>
+        <a class="footer-admin" href="admin/index.html">管理后台</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
