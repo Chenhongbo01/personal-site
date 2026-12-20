@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
     github: "Chenhongbo01",
 
     // 头像图片路径。默认是占位图；换成自己的头像时，改成例如 "images/uploads/avatar.jpg"
-    avatar: "assets/img/avatar-placeholder.svg"
+    avatar: "images/uploads/avatar.jpg"
   },
 
   // ===== 首页动态区块显示条数 =====
