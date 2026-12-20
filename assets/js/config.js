@@ -33,5 +33,48 @@ window.SITE_CONFIG = {
   home: {
     notes: 3,
     projects: 2
+  },
+
+  // ===== 技能展示区（首页，留空则不显示）=====
+  // 每组一个分类，title 是分类名，items 是技能词列表
+  skills: [
+    // { title: "编程语言", items: ["C", "Python", "JavaScript"] },
+    // { title: "电子与硬件", items: ["模拟电路", "示波器", "Arduino"] }
+  ],
+
+  // ===== 简历 PDF 下载（先放按钮，PDF 以后再传）=====
+  // resumePdf 填 PDF 在仓库里的路径，例如 "files/uploads/resume.pdf"；留空则按钮不显示
+  resumePdf: "",
+
+  // ===== 时间线（经历 / 获奖，留空则不显示）=====
+  // date 填时间，title 填事件，detail 填说明
+  timeline: [
+    // { date: "2026.09", title: "进入广东工业大学", detail: "开始大学生活。" }
+  ],
+
+  // ===== /now 当前在做（留空则不显示）=====
+  now: [
+    // { title: "正在学习", detail: "模拟电子技术、固体物理。" }
+  ],
+
+  // ===== GitHub 动态（首页置顶仓库，留空或 false 则不显示）=====
+  githubWidget: {
+    enabled: true,
+    limit: 3
+  },
+
+  // ===== Giscus 评论（需先在仓库开启 Discussions 并到 giscus.app 生成，留空则不显示）=====
+  giscus: {
+    enabled: false,
+    repo: "",            // 例如 "Chenhongbo01/personal-site"
+    repoId: "",          // giscus.app 生成的 data-repo-id
+    category: "Announcements",
+    categoryId: "",      // giscus.app 生成的 data-category-id
+    theme: "preferred_color_scheme"
+  },
+
+  // ===== 访客统计（不蒜子，免注册；enabled=true 即开启）=====
+  busuanzi: {
+    enabled: true
   }
 };

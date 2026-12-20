@@ -243,15 +243,175 @@
 
     loadNotes();
     loadProjects();
+    renderSkills();
+    renderResume();
+    renderTimeline();
+    renderGithubWidget();
   }
 
   // ------------------------------------------------------------------
-  // 笔记列表页
+  // 首页：技能区 / 简历按钮 / 时间线 / GitHub 动态
+  // ------------------------------------------------------------------
+
+  function renderSkills() {
+    var section = byId('home-skills');
+    var grid = byId('skills-grid');
+    var skills = (window.SITE_CONFIG && window.SITE_CONFIG.skills) || [];
+    if (!section || !grid || !Array.isArray(skills) || !skills.length) return;
+    section.hidden = false;
+    grid.innerHTML = skills.map(function (group) {
+      if (!group || !group.title) return '';
+      var items = Array.isArray(group.items) ? group.items.filter(Boolean) : [];
+      var tags = items.map(function (it) {
+        return '<span class="tag">' + esc(it) + '</span>';
+      }).join('');
+      return '<div class="skill-card">' +
+        '<h3>' + esc(group.title) + '</h3>' +
+        (group.detail ? '<p>' + esc(group.detail) + '</p>' : '') +
+        (items.length ? '<div class="skill-tags">' + tags + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function renderResume() {
+    var section = byId('home-resume');
+    var btn = byId('resume-btn');
+    var pdf = (window.SITE_CONFIG && window.SITE_CONFIG.resumePdf) || '';
+    if (!section || !btn || !pdf) return;
+    var url = SC.resolveImageUrl(pdf, '');
+    if (!url) return;
+    section.hidden = false;
+    btn.setAttribute('href', url);
+  }
+
+  function renderTimeline() {
+    var section = byId('home-timeline');
+    var list = byId('timeline-list');
+    var items = (window.SITE_CONFIG && window.SITE_CONFIG.timeline) || [];
+    if (!section || !list || !Array.isArray(items) || !items.length) return;
+    section.hidden = false;
+    list.innerHTML = items.map(function (it) {
+      if (!it || !it.title) return '';
+      return '<div class="timeline-item">' +
+        (it.date ? '<span class="timeline-date">' + esc(it.date) + '</span>' : '') +
+        '<h3>' + esc(it.title) + '</h3>' +
+        (it.detail ? '<p>' + esc(it.detail) + '</p>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function renderGithubWidget() {
+    var section = byId('home-github');
+    var box = byId('github-widget');
+    var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.githubWidget) || {};
+    var profile = (window.SITE_CONFIG && window.SITE_CONFIG.profile) || {};
+    if (!section || !box || !cfg.enabled) return;
+    var user = SC.isPlaceholder(profile.github) ? '' : String(profile.github).replace(/^@/, '').replace(/^github\.com\//i, '').replace(/\/+$/, '');
+    if (!user) return;
+    section.hidden = false;
+    var profileLink = byId('github-profile-link');
+    if (profileLink) profileLink.setAttribute('href', 'https://github.com/' + user);
+    var limit = Math.max(1, parseInt(cfg.limit, 10) || 3);
+    box.innerHTML = loadingBox('正在读取 GitHub 公开仓库…');
+    fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?sort=updated&per_page=' + limit)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (repos) {
+        if (!Array.isArray(repos) || !repos.length) {
+          box.innerHTML = '<p class="muted">暂时没有公开仓库。</p>';
+          return;
+        }
+        box.innerHTML = repos.slice(0, limit).map(function (r) {
+          return '<a class="github-repo" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="repo-name">' + esc(r.name) + '</span>' +
+            (r.description ? '<span class="repo-desc">' + esc(r.description) + '</span>' : '') +
+          '</a>';
+        }).join('');
+      })
+      .catch(function () {
+        box.innerHTML = '<p class="muted">GitHub 动态暂时读取不到（可能是访问额度限制），稍后再试。</p>';
+      });
+  }
+
+  // ------------------------------------------------------------------
+  // /now 当前在做页
+  // ------------------------------------------------------------------
+
+  function initNow() {
+    var listEl = byId('now-list');
+    if (!listEl) return;
+    var items = (window.SITE_CONFIG && window.SITE_CONFIG.now) || [];
+    if (!Array.isArray(items) || !items.length) {
+      listEl.innerHTML = stateBox('empty', '还没填写', '这里还空着',
+        '在 assets/js/config.js 的 now 数组里加上你现在正在做的事，刷新即可显示。', '');
+      return;
+    }
+    listEl.innerHTML = items.map(function (it) {
+      if (!it || !it.title) return '';
+      return '<div class="now-item">' +
+        '<h3>' + esc(it.title) + '</h3>' +
+        (it.detail ? '<p>' + esc(it.detail) + '</p>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  // ------------------------------------------------------------------
+  // 笔记列表页（搜索 + 标签筛选）
   // ------------------------------------------------------------------
 
   function initNotesList() {
     var listEl = byId('notes-list');
     var countEl = byId('notes-count');
+    var searchEl = byId('notes-search');
+    var filterEl = byId('notes-filters');
+    var allEntries = [];
+    var activeTag = '';
+
+    function applyFilter() {
+      var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      var filtered = allEntries.filter(function (e) {
+        if (activeTag && !(e.tags || []).some(function (t) { return t === activeTag; })) return false;
+        if (!q) return true;
+        var hay = ((e.title || '') + ' ' + (e.excerpt || '') + ' ' + (e.tags || []).join(' ')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (countEl) {
+        countEl.textContent = filtered.length
+          ? '共 ' + filtered.length + ' 篇笔记' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
+          : '';
+      }
+      if (!filtered.length) {
+        listEl.className = 'content-slot';
+        listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关笔记',
+          '换个关键词，或者清除标签筛选再看看。', '');
+        return;
+      }
+      listEl.className = 'note-feed';
+      listEl.innerHTML = filtered.map(noteEntryHtml).join('');
+    }
+
+    function buildFilters() {
+      if (!filterEl) return;
+      var tagSet = {};
+      allEntries.forEach(function (e) {
+        (e.tags || []).forEach(function (t) { tagSet[t] = true; });
+      });
+      var tags = Object.keys(tagSet).sort(function (a, b) { return a.localeCompare(b, 'zh-Hans-CN'); });
+      var html = '<button class="filter-tag' + (!activeTag ? ' is-active' : '') + '" data-tag="">全部</button>';
+      html += tags.map(function (t) {
+        return '<button class="filter-tag' + (activeTag === t ? ' is-active' : '') + '" data-tag="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join('');
+      filterEl.innerHTML = html;
+      filterEl.querySelectorAll('.filter-tag').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTag = btn.getAttribute('data-tag') || '';
+          buildFilters();
+          applyFilter();
+        });
+      });
+    }
 
     function load() {
       if (!listEl) return;
@@ -263,19 +423,20 @@
       }
       setLoading(listEl, '正在读取笔记…');
       SC.loadCollection('notes').then(function (entries) {
-        if (countEl) countEl.textContent = entries.length ? '共 ' + entries.length + ' 篇笔记' : '';
+        allEntries = entries;
         if (!entries.length) {
           renderEmpty(listEl, 'notes');
           return;
         }
-        listEl.className = 'note-feed';
-        listEl.innerHTML = entries.map(noteEntryHtml).join('');
+        buildFilters();
+        applyFilter();
       }).catch(function (error) {
         if (countEl) countEl.textContent = '';
         renderError(listEl, error, load);
       });
     }
 
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
     load();
   }
 
@@ -286,6 +447,32 @@
   function initProjectsList() {
     var listEl = byId('projects-list');
     var countEl = byId('projects-count');
+    var searchEl = byId('projects-search');
+    var allEntries = [];
+
+    function applyFilter() {
+      var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      var filtered = allEntries.filter(function (e) {
+        if (!q) return true;
+        var hay = ((e.title || '') + ' ' + (e.excerpt || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (countEl) {
+        countEl.textContent = filtered.length
+          ? '共 ' + filtered.length + ' 个项目' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
+          : '';
+      }
+      if (!filtered.length) {
+        listEl.className = 'content-slot';
+        listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关项目',
+          '换个关键词再看看。', '');
+        return;
+      }
+      listEl.className = 'project-grid';
+      listEl.innerHTML = filtered.map(function (entry) {
+        return projectCardHtml(entry, 'h2');
+      }).join('');
+    }
 
     function load() {
       if (!listEl) return;
@@ -297,21 +484,19 @@
       }
       setLoading(listEl, '正在读取项目…');
       SC.loadCollection('projects').then(function (entries) {
-        if (countEl) countEl.textContent = entries.length ? '共 ' + entries.length + ' 个项目' : '';
+        allEntries = entries;
         if (!entries.length) {
           renderEmpty(listEl, 'projects');
           return;
         }
-        listEl.className = 'project-grid';
-        listEl.innerHTML = entries.map(function (entry) {
-          return projectCardHtml(entry, 'h2');
-        }).join('');
+        applyFilter();
       }).catch(function (error) {
         if (countEl) countEl.textContent = '';
         renderError(listEl, error, load);
       });
     }
 
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
     load();
   }
 
@@ -436,12 +621,79 @@
         stateEl.innerHTML = '';
         articleEl.hidden = false;
         window.scrollTo(0, 0);
+
+        setupPostNav(entry.file);
+        loadGiscus();
       }).catch(function (error) {
         renderError(stateEl, error, load);
       });
     }
 
+    // 上一篇（更新）/ 下一篇（更早）：列表已按时间新到旧排序
+    function setupPostNav(currentFile) {
+      var prevEl = byId('prev-note');
+      var nextEl = byId('next-note');
+      var prevTitle = byId('prev-note-title');
+      var nextTitle = byId('next-note-title');
+      SC.loadCollection('notes').then(function (entries) {
+        var idx = entries.findIndex(function (e) { return e.file === currentFile; });
+        if (idx === -1) return;
+        // 列表新到旧：idx-1 更新（上一篇），idx+1 更早（下一篇）
+        if (idx > 0) {
+          var newer = entries[idx - 1];
+          prevEl.hidden = false;
+          prevEl.setAttribute('href', newer.url);
+          prevTitle.textContent = newer.title;
+        } else {
+          prevEl.hidden = true;
+        }
+        if (idx < entries.length - 1) {
+          var older = entries[idx + 1];
+          nextEl.hidden = false;
+          nextEl.setAttribute('href', older.url);
+          nextTitle.textContent = older.title;
+        } else {
+          nextEl.hidden = true;
+        }
+      }).catch(function () {});
+    }
+
     load();
+  }
+
+  // Giscus 评论：只有 config.js 里 giscus 配置齐全时才加载
+  function loadGiscus() {
+    var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.giscus) || {};
+    var section = byId('comments');
+    var box = byId('giscus-container');
+    if (!section || !box) return;
+    if (!cfg.repo || !cfg.repoId || !cfg.categoryId) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    box.innerHTML = '';
+    var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var attrs = {
+      'data-repo': cfg.repo,
+      'data-repo-id': cfg.repoId,
+      'data-category': cfg.category || 'Announcements',
+      'data-category-id': cfg.categoryId,
+      'data-mapping': 'pathname',
+      'data-strict': '0',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-theme': theme,
+      'data-lang': 'zh-CN',
+      'data-loading': 'lazy',
+      src: 'https://giscus.app/client.js',
+      crossorigin: 'anonymous',
+      async: true
+    };
+    var s = document.createElement('script');
+    Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    box.appendChild(s);
   }
 
   // ------------------------------------------------------------------
@@ -532,6 +784,7 @@
 
   function init() {
     if (page === 'home') initHome();
+    else if (page === 'now') initNow();
     else if (page === 'notes-list') initNotesList();
     else if (page === 'projects-list') initProjectsList();
     else if (page === 'note-detail') initNoteDetail();

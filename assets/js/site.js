@@ -117,6 +117,127 @@
 
     // 页脚年份
     setText('[data-year]', String(new Date().getFullYear()));
+
+    // 暗色模式 / 回到顶部 / 平滑滚动
+    initTheme();
+    initBackToTop();
+    initBusuanzi();
+    initLazyImages();
+  }
+
+  // ------------------------------------------------------------------
+  // 图片懒加载：给所有图片补 loading="lazy"（首屏大图除外，这里统一加也安全）
+  // ------------------------------------------------------------------
+  function initLazyImages() {
+    document.querySelectorAll('img:not([loading])').forEach(function (img) {
+      img.setAttribute('loading', 'lazy');
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // 不蒜子访客统计（免注册，一行脚本；关闭则不显示）
+  // ------------------------------------------------------------------
+  function initBusuanzi() {
+    var cfg = config.busuanzi || {};
+    var box = document.getElementById('busuanzi-stats');
+    if (!box) return;
+    if (!cfg.enabled) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var s = document.createElement('script');
+    s.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    s.async = true;
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
+  // ------------------------------------------------------------------
+  // 暗色模式：跟随系统，可手动切换，选择记在 localStorage
+  // ------------------------------------------------------------------
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem('theme') || '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    if (theme === 'dark' || theme === 'light') {
+      root.setAttribute('data-theme', theme);
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    var toggle = document.querySelector('.theme-toggle');
+    if (toggle) {
+      var isDark = theme === 'dark' ||
+        (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      toggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到暗色模式');
+      toggle.innerHTML = isDark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+    }
+  }
+
+  function initTheme() {
+    var stored = getStoredTheme();
+    applyTheme(stored);
+
+    // 系统主题变化时，若用户没有手动选择则跟随
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        if (!getStoredTheme()) applyTheme('');
+      });
+    }
+
+    // 在页头导航末尾注入切换按钮
+    var nav = document.querySelector('.site-nav');
+    if (nav && !document.querySelector('.theme-toggle')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-toggle';
+      btn.addEventListener('click', function () {
+        var current = getStoredTheme();
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = (current === 'dark' || (!current && systemDark)) ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', next);
+        } catch (error) {}
+        applyTheme(next);
+      });
+      nav.appendChild(btn);
+      applyTheme(stored);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 回到顶部按钮
+  // ------------------------------------------------------------------
+  function initBackToTop() {
+    if (document.querySelector('.back-to-top')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'back-to-top';
+    btn.setAttribute('aria-label', '回到顶部');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(btn);
+
+    function onScroll() {
+      if (window.scrollY > 320) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
   if (document.readyState === 'loading') {
