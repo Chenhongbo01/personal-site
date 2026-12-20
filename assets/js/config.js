@@ -54,7 +54,7 @@ window.SITE_CONFIG = {
   // date 填时间，title 填事件，detail 填说明
   timeline: [
     { date: "2026.12", title: "搭建个人网站", detail: "用纯 HTML / CSS / JavaScript 搭建并上线，开始持续记录学习和项目。" },
-    { date: "2026.09", title: "进入广东工业大学", detail: "开始大学生活，学习电子电路、物理等工科课程。" }
+    { date: "2025.09.06", title: "进入广东工业大学", detail: "2025年9月6日入学，开始大学生活，学习电子电路、物理等工科课程。" }
   ],
 
   // ===== /now 当前在做（留空则不显示）=====
