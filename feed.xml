@@ -9,6 +9,24 @@
     <lastBuildDate>Sat, 19 Dec 2026 16:00:00 GMT</lastBuildDate>
     <!-- 本文件由 scripts/build-feed.mjs 根据 notes/*.md 自动生成，请勿手动编辑。 -->
     <item>
+      <title>大学物理（下）课程笔记</title>
+      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+      <description>整理了《大学物理（下）》全书知识点总结，共 66 页，依据 2026 年秋季学期课件和范仰才《大学物理教程》整理。 覆盖内容 - 第 11 章 真空中的静电场 - 第 12 章 导体和电介质中的静电场 - 第 13 章 稳恒电流的磁场 - 第 14 章 电磁感应 电磁场 - 第 15 章 狭义相对论基础 - 第 16 章 量子物理基础 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，文末附全书常用物理常数、电磁学与量子物理公式总表、典型题型解题方法和考前易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
+      <category>大学物理</category>
+      <category>课程笔记</category>
+    </item>
+    <item>
+      <title>模拟电子技术基础课程笔记</title>
+      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+      <description>整理了《模拟电子技术基础（第六版）》全书知识点总结，共 53 页、61 幅插图。 覆盖内容 - 第 0 章 绪论 - 第 1 章 常用半导体器件 - 第 2 章 基本放大电路 - 第 3 章 集成运算放大电路 - 第 4 章 放大电路的频率响应 - 第 5 章 放大电路中的反馈 - 第 6 章 信号的运算和处理 - 第 7 章 波形的发生和信号的转换 - 第 8 章 功率放大电路 - 第 9 章 直流电源 - 第 10 章 模拟电子电路读图 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，附录包含核心公式与易错清单。 点击页面上的附件按钮即可查看或下载 PDF。</description>
+      <category>模拟电子技术</category>
+      <category>课程笔记</category>
+    </item>
+    <item>
       <title>这个网站是怎么搭起来的</title>
       <link>https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E8%BF%99%E4%B8%AA%E7%BD%91%E7%AB%99%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E8%B5%B7%E6%9D%A5%E7%9A%84.md</link>
       <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E8%BF%99%E4%B8%AA%E7%BD%91%E7%AB%99%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E8%B5%B7%E6%9D%A5%E7%9A%84.md</guid>
