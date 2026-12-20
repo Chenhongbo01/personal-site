@@ -6,6 +6,19 @@
   <title>笔记 · &lt;你的名字&gt;</title>
   <meta name="description" content="&lt;你的名字&gt; 的学习笔记。">
   <meta name="theme-color" content="#f5f2ea">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || '';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="笔记 · 个人网站">
+  <meta property="og:url" content="https://we-come.netlify.app/notes/note.html">
+  <link rel="alternate" type="application/rss+xml" title="笔记 RSS" href="../feed.xml">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <!-- note.html?file=文件名.md 会由 pages.js 读取并渲染 -->
@@ -27,6 +40,7 @@
         <a href="../index.html">首页</a>
         <a href="index.html" aria-current="page">笔记</a>
         <a href="../projects/index.html">项目</a>
+        <a href="../now.html">现在</a>
         <a href="../about.html">关于</a>
       </nav>
     </div>
@@ -68,6 +82,22 @@
           <div class="attachment-list" id="note-attachment-list"></div>
         </section>
 
+        <nav class="post-nav" id="post-nav" aria-label="上一篇 / 下一篇">
+          <a class="post-nav-item" id="prev-note" hidden>
+            <span class="post-nav-label">上一篇（更新）</span>
+            <span class="post-nav-title" id="prev-note-title"></span>
+          </a>
+          <a class="post-nav-item post-nav-next" id="next-note" hidden>
+            <span class="post-nav-label">下一篇（更早）</span>
+            <span class="post-nav-title" id="next-note-title"></span>
+          </a>
+        </nav>
+
+        <section class="giscus-section" id="comments" hidden>
+          <h2>留言 / 评论</h2>
+          <div id="giscus-container"></div>
+        </section>
+
         <footer class="article-footer">
           <a class="btn btn--outline btn--small" href="index.html">返回笔记列表</a>
         </footer>
@@ -93,7 +123,9 @@
           <a href="../index.html">首页</a>
           <a href="index.html">笔记</a>
           <a href="../projects/index.html">项目</a>
+          <a href="../now.html">现在</a>
           <a href="../about.html">关于</a>
+          <a href="../feed.xml">RSS</a>
         </nav>
       </div>
       <div class="footer-bottom">

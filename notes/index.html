@@ -6,6 +6,19 @@
   <title>笔记 · &lt;你的名字&gt;</title>
   <meta name="description" content="&lt;你的名字&gt; 的学习笔记，内容持续更新。">
   <meta name="theme-color" content="#f5f2ea">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || '';
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="笔记 · 个人网站">
+  <meta property="og:url" content="https://we-come.netlify.app/notes/index.html">
+  <link rel="alternate" type="application/rss+xml" title="笔记 RSS" href="../feed.xml">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/config.js" defer></script>
@@ -26,6 +39,7 @@
         <a href="../index.html">首页</a>
         <a href="index.html" aria-current="page">笔记</a>
         <a href="../projects/index.html">项目</a>
+        <a href="../now.html">现在</a>
         <a href="../about.html">关于</a>
       </nav>
     </div>
@@ -42,6 +56,13 @@
 
     <section class="page-body" aria-label="笔记列表">
       <div class="container">
+        <div class="list-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="notes-search" placeholder="搜索标题、正文、标签…" aria-label="搜索笔记">
+          </div>
+          <div class="filter-tags" id="notes-filters" aria-label="按标签筛选"></div>
+        </div>
         <p class="page-count" id="notes-count" aria-live="polite"></p>
         <div id="notes-list" class="content-slot" aria-live="polite">
           <div class="state-box state-box--loading">
@@ -70,7 +91,9 @@
           <a href="../index.html">首页</a>
           <a href="index.html">笔记</a>
           <a href="../projects/index.html">项目</a>
+          <a href="../now.html">现在</a>
           <a href="../about.html">关于</a>
+          <a href="../feed.xml">RSS</a>
         </nav>
       </div>
       <div class="footer-bottom">
