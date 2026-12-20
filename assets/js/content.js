@@ -170,26 +170,40 @@
     return response.text();
   }
 
-  // 读取仓库里的 Markdown：先走 raw.githubusercontent.com，
-  // 如果它连不上（部分地区会被墙/不稳定），自动改用 GitHub API 的 raw 媒体类型读取。
-  async function fetchMarkdown(path) {
-    try {
-      return await fetchText(rawUrl(path));
-    } catch (error) {
-      if (error && error.code === 'not-found') throw error;
-      // 网络失败或 5xx/限流等：再试一次 API 通道
-    }
-    var url = apiUrl('contents/' + encodePath(path) + '?ref=' + encodeURIComponent(repoConfig().branch));
-    var response = await fetchWithTimeout(url, {
-      headers: { Accept: 'application/vnd.github.raw' }
+  // 把一组 Promise 变成“谁先成功就用谁”，全部失败时才报错。
+  function firstFulfilled(promises) {
+    return new Promise(function (resolve, reject) {
+      var rejected = 0;
+      var lastError = null;
+      promises.forEach(function (promise) {
+        promise.then(resolve, function (error) {
+          lastError = error;
+          rejected += 1;
+          if (rejected === promises.length) reject(lastError);
+        });
+      });
     });
-    if (response.status === 404) {
-      throw new ContentError('not-found', '可能还没有发布，或文件名发生了变化。请从列表页重新进入。');
+  }
+
+  // 读取仓库里的 Markdown：raw.githubusercontent.com 和 GitHub API 两条通道同时请求，
+  // 谁先成功用谁。raw 更快，但在部分网络下会超时/被墙；API 负责兜底。
+  async function fetchMarkdown(path) {
+    var apiRawUrl = apiUrl('contents/' + encodePath(path) + '?ref=' + encodeURIComponent(repoConfig().branch));
+    function fromRaw() {
+      return fetchText(rawUrl(path));
     }
-    if (!response.ok) {
-      throw apiError(response);
+    function fromApi() {
+      return fetchWithTimeout(apiRawUrl, {
+        headers: { Accept: 'application/vnd.github.raw' }
+      }).then(function (response) {
+        if (response.status === 404) {
+          throw new ContentError('not-found', '可能还没有发布，或文件名发生了变化。请从列表页重新进入。');
+        }
+        if (!response.ok) throw apiError(response);
+        return response.text();
+      });
     }
-    return response.text();
+    return firstFulfilled([fromRaw(), fromApi()]);
   }
 
   async function repositoryExists() {
