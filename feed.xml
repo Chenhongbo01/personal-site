@@ -9,6 +9,15 @@
     <lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
     <!-- 本文件由 scripts/build-feed.mjs 根据 notes/*.md 自动生成，请勿手动编辑。 -->
     <item>
+      <title>大学物理（上）课程笔记</title>
+      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <description>整理了《大学物理（上）》全书知识点总结，共 66 页、43 幅课件配图，依据李文华老师《大学物理1-电子3+4》26 份课件（第 1—8 章）整理，对应大一下学期课程。 覆盖内容 - 第 1 章 质点运动学 - 第 2 章 质点动力学 - 第 3 章 刚体定轴转动 - 第 4 章 气体动理论 - 第 5 章 热力学基础 - 第 6 章 机械振动 - 第 7 章 机械波 - 第 8 章 波动光学 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，例题标注对应课件例题；书末附录包含公式速查表、10 类典型题型解题方法和 18 条考前易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
+      <category>大学物理</category>
+      <category>课程笔记</category>
+    </item>
+    <item>
       <title>概率论与数理统计课程笔记</title>
       <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
       <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
