@@ -1438,12 +1438,29 @@ html[data-theme="dark"] .btn--primary:hover {
 }
 
 .attachment-item {
-  width: 100%;
-  justify-content: flex-start;
-  gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   padding: 12px 16px;
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  text-align: left;
+  background: var(--surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.attachment-item:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 6px 18px rgba(31, 41, 36, 0.06);
+}
+
+.attachment-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .attachment-icon {
@@ -1461,15 +1478,281 @@ html[data-theme="dark"] .btn--primary:hover {
 
 .attachment-name {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.attachment-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+}
+
+.attachment-action {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.attachment-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.attachment-action--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffdf8;
+}
+
+.attachment-action--primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fffdf8;
+}
+
+html[data-theme="dark"] .attachment-action--primary,
+html[data-theme="dark"] .attachment-action--primary:hover {
+  color: #101512;
+}
+
+.attachment-action.is-busy {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* PDF 在线预览弹窗 */
+.pdf-modal[hidden] {
+  display: none;
+}
+
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2.5vw, 28px);
+}
+
+.pdf-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 22, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.pdf-modal-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1080px, 100%);
+  height: min(88vh, 900px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+.pdf-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.pdf-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.pdf-modal-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.attachment-open {
+.pdf-modal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   flex: none;
+}
+
+.pdf-modal-close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pdf-modal-close:hover {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.pdf-modal-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--paper-deep);
+}
+
+.pdf-modal-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.pdf-modal-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--paper-deep);
   color: var(--muted);
+  font-size: 14px;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pdf-modal-loading.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pdf-modal-hint {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+body.pdf-modal-open {
+  overflow: hidden;
+}
+
+/* 复制分享链接提示 */
+.pdf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1300;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
   font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pdf-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 640px) {
+  .pdf-modal {
+    padding: 0;
+  }
+
+  .pdf-modal-dialog {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .pdf-modal-head {
+    padding: 10px 12px;
+  }
+
+  .pdf-modal-title {
+    font-size: 15px;
+  }
+
+  .attachment-item {
+    align-items: flex-start;
+  }
+
+  .attachment-name {
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .attachment-actions {
+    width: 100%;
+  }
+
+  .attachment-action {
+    flex: 1 1 0;
+    padding: 7px 8px;
+  }
 }
 
 .prose {
