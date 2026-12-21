@@ -90,17 +90,5 @@
       <category>模拟电子技术</category>
       <category>课程笔记</category>
     </item>
-    <item>
-      <title>固体物理基础</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-15-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-15-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80.md</guid>
-      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
-      <description>《固体物理基础》课程笔记，整合了期末复习提纲和第 2 章缺陷理论思维导图与填充指南两份资料。 期末复习提纲 《固体物理基础》26 年期末复习提纲，共 20 页，按考纲分值整理：晶体结构理论（40%）、晶格振动理论（30%）、能带理论（30%）。 内容结构 - 考试信息与复习路线：题型、分值分布与复习顺序 - 第 1 章 晶体结构理论：晶体、点阵与基元，原胞与晶胞，对称性与布拉维格子，晶向与晶面指数，倒格子与布里渊区，高频计算题模板 - 晶格振动理论：一维单原子链与双原子链、声子与平均声子数、晶格热容的三种模型 - 能带理论：布洛赫定理、Kronig–Penney 模型、近自由电子近似、紧束缚近似、布洛赫电子动力学与导电性质 - 附录 A 推荐习题清单、附录 B 高频易错点清单、附录 C 考前公式速记 第 2 章</description>
-      <category>固体物理</category>
-      <category>课程笔记</category>
-      <category>期末复习</category>
-      <category>缺陷理论</category>
-      <category>思维导图</category>
-    </item>
   </channel>
 </rss>
