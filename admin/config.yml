@@ -47,6 +47,20 @@ collections:
         date_format: "YYYY-MM-DD"
         picker_utc: true
         default: "{{now}}"
+      - label: 所属学期
+        name: semester
+        widget: select
+        required: false
+        options:
+          - 大一上
+          - 大一下
+          - 大二上
+          - 大二下
+          - 大三上
+          - 大三下
+          - 大四上
+          - 大四下
+        hint: "可选。留空会按「日期」自动归入对应学期，一般不用填；只有发布时间和课程学期对不上时再手动选。"
       - label: 正文
         name: body
         widget: markdown

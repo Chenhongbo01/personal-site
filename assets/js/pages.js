@@ -437,7 +437,7 @@
   }
 
   // ------------------------------------------------------------------
-  // 笔记列表页（搜索 + 标签筛选）
+  // 笔记列表页（按学期分组 + 搜索 + 标签筛选）
   // ------------------------------------------------------------------
 
   function initNotesList() {
@@ -445,32 +445,139 @@
     var countEl = byId('notes-count');
     var searchEl = byId('notes-search');
     var filterEl = byId('notes-filters');
+    var semesterEl = byId('notes-semesters');
     var sortEl = byId('notes-sort');
     var allEntries = [];
     var activeTag = '';
+    var activeSemester = ''; // '' = 全部学期，其它是学期编号（字符串）
+
+    function semesterOf(entry) {
+      return entry.semester && typeof entry.semester === 'object' ? entry.semester : null;
+    }
+
+    // 学期筛选按钮上的学期列表：从入学（大一上）一直到当前学期；
+    // 如果现在还在「上」学期，就把同一学年的「下」学期也先列出来（暂时 0 篇）。
+    function semesterOptions() {
+      var start = SC.semesterStartIndex ? SC.semesterStartIndex() : null;
+      var current = SC.currentSemester ? SC.currentSemester() : null;
+      if (start === null) start = current ? current.index : 0;
+      var end = current ? Math.max(start, current.index) : start;
+      if (current && current.index % 2 === 0) end = Math.max(end, current.index + 1);
+      allEntries.forEach(function (e) {
+        var sem = semesterOf(e);
+        if (!sem || typeof sem.index !== 'number' || sem.label === '入学前') return;
+        if (sem.index < start) start = sem.index;
+        if (sem.index > end) end = sem.index;
+      });
+      var options = [];
+      for (var i = start; i <= end; i++) options.push(SC.semesterByIndex(i));
+      return options;
+    }
+
+    function renderSemesterNav() {
+      if (!semesterEl) return;
+      var counts = {};
+      allEntries.forEach(function (e) {
+        var sem = semesterOf(e);
+        if (sem && typeof sem.index === 'number') counts[sem.index] = (counts[sem.index] || 0) + 1;
+      });
+      var html = '<button type="button" class="semester-tab' + (!activeSemester ? ' is-active' : '') +
+        '" data-semester="" aria-pressed="' + (!activeSemester) + '" aria-label="全部学期，共 ' + allEntries.length + ' 篇">全部' +
+        '<span class="semester-tab-count" aria-hidden="true">' + allEntries.length + '</span></button>';
+      semesterOptions().forEach(function (sem) {
+        var key = String(sem.index);
+        var active = activeSemester === key;
+        var count = counts[sem.index] || 0;
+        html += '<button type="button" class="semester-tab' + (active ? ' is-active' : '') + (count ? '' : ' is-empty') +
+          '" data-semester="' + esc(key) + '" aria-pressed="' + active + '" aria-label="' +
+          esc(sem.label + '，' + count + ' 篇' + (sem.range ? '（' + sem.range + '）' : '')) + '">' +
+          esc(sem.label) + '<span class="semester-tab-count" aria-hidden="true">' + count + '</span></button>';
+      });
+      semesterEl.innerHTML = html;
+      semesterEl.querySelectorAll('.semester-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSemester = btn.getAttribute('data-semester') || '';
+          renderSemesterNav();
+          applyFilter();
+        });
+      });
+    }
+
+    // 把筛选后的笔记按学期分组；同一学期内保持传进来的顺序（已经按日期排好）
+    function groupBySemester(entries) {
+      var groups = [];
+      var byKey = {};
+      entries.forEach(function (entry) {
+        var sem = semesterOf(entry);
+        var key = sem && typeof sem.index === 'number' ? String(sem.index) : '';
+        if (!byKey[key]) {
+          byKey[key] = {
+            index: sem && typeof sem.index === 'number' ? sem.index : null,
+            label: sem && sem.label ? sem.label : '未分学期',
+            range: sem && sem.range ? sem.range : '',
+            items: []
+          };
+          groups.push(byKey[key]);
+        }
+        byKey[key].items.push(entry);
+      });
+      return groups;
+    }
+
+    function renderGroups(filtered, order) {
+      var groups = groupBySemester(filtered);
+      groups.sort(function (a, b) {
+        if (a.index === null && b.index === null) return 0;
+        if (a.index === null) return 1;
+        if (b.index === null) return -1;
+        return order === 'old' ? a.index - b.index : b.index - a.index;
+      });
+      return groups.map(function (group) {
+        return '<section class="semester-group" aria-label="' + esc(group.label) + '">' +
+            '<div class="semester-group-head">' +
+              '<h2 class="semester-group-title">' + esc(group.label) + '</h2>' +
+              (group.range ? '<span class="semester-group-range">' + esc(group.range) + '</span>' : '') +
+              '<span class="semester-group-count">' + group.items.length + ' 篇</span>' +
+            '</div>' +
+            '<div class="note-feed">' + group.items.map(noteEntryHtml).join('') + '</div>' +
+          '</section>';
+      }).join('');
+    }
 
     function applyFilter() {
       var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      var order = sortEl ? sortEl.value : 'new';
       var filtered = allEntries.filter(function (e) {
+        var sem = semesterOf(e);
+        if (activeSemester && (!sem || String(sem.index) !== activeSemester)) return false;
         if (activeTag && !(e.tags || []).some(function (t) { return t === activeTag; })) return false;
         if (!q) return true;
         // 全文搜索：标题、正文（Markdown 原文）、摘要、标签
         return searchText(e).indexOf(q) !== -1;
       });
-      filtered = sortEntries(filtered, sortEl ? sortEl.value : 'new');
+      filtered = sortEntries(filtered, order);
+
+      var semester = activeSemester ? SC.semesterByIndex(Number(activeSemester)) : null;
       if (countEl) {
         countEl.textContent = filtered.length
-          ? '共 ' + filtered.length + ' 篇笔记' + (allEntries.length !== filtered.length ? '（已筛选）' : '')
+          ? (semester ? semester.label + ' · ' : '') + '共 ' + filtered.length + ' 篇笔记' +
+            (allEntries.length !== filtered.length ? '（已筛选）' : '')
           : '';
       }
       if (!filtered.length) {
         listEl.className = 'content-slot';
-        listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关笔记',
-          '换个关键词，或者清除标签筛选再看看。', '');
+        if (semester && !q && !activeTag) {
+          listEl.innerHTML = stateBox('empty', semester.label, '这个学期还没有笔记',
+            '「' + esc(semester.label) + (semester.range ? '（' + esc(semester.range) + '）' : '') +
+            '」的笔记还没发布，以后会慢慢补上。', '');
+        } else {
+          listEl.innerHTML = stateBox('empty', '没有匹配', '没有找到相关笔记',
+            '换个关键词，或者清除标签 / 学期筛选再看看。', '');
+        }
         return;
       }
-      listEl.className = 'note-feed';
-      listEl.innerHTML = filtered.map(noteEntryHtml).join('');
+      listEl.className = 'semester-feed';
+      listEl.innerHTML = renderGroups(filtered, order);
     }
 
     function buildFilters() {
@@ -496,6 +603,7 @@
           renderEmpty(listEl, 'notes');
           return;
         }
+        renderSemesterNav();
         buildFilters();
         applyFilter();
       }).catch(function (error) {
@@ -733,6 +841,20 @@
     else element.removeAttribute('datetime');
   }
 
+  // 详情页日期旁边的学期小标签（例如「大二上」），没有学期信息时隐藏
+  function fillSemester(element, semester) {
+    if (!element) return;
+    if (!semester || !semester.label) {
+      element.hidden = true;
+      element.textContent = '';
+      element.removeAttribute('title');
+      return;
+    }
+    element.textContent = semester.label;
+    element.setAttribute('title', semester.range ? '学期时间：' + semester.range : '');
+    element.hidden = false;
+  }
+
   function fillTags(element, tags) {
     if (!tags || !tags.length) {
       element.hidden = true;
@@ -807,6 +929,7 @@
 
         byId('note-title').textContent = entry.title;
         fillDate(byId('note-date'), entry, 'long');
+        fillSemester(byId('note-semester'), entry.semester);
         fillTags(byId('note-tags'), entry.tags);
 
         var coverFig = byId('note-cover');

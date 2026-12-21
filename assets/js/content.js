@@ -685,6 +685,73 @@
     return date ? date.getTime() : 0;
   }
 
+  // ------------------------------------------------------------------
+  // 学期归属：按日期自动归入「大一上 / 大一下 / 大二上 / 大二下 …」
+  // 规则：9 月–次年 1 月是「上」学期，2 月–8 月是「下」学期；
+  // 入学学期（默认 2025-09，可在 config.js 的 semesterStart 修改）算作大一上。
+  // 学期编号用连续整数表示（每次加 1 就是下一个学期），方便比较和排序。
+  // ------------------------------------------------------------------
+
+  var GRADE_CN = ['一', '二', '三', '四', '五', '六', '七', '八'];
+
+  function semesterIndexOfMonth(year, month) {
+    if (month >= 9) return year * 2;
+    if (month <= 1) return (year - 1) * 2;
+    return (year - 1) * 2 + 1;
+  }
+
+  function semesterStartIndex() {
+    var raw = String(siteConfig().semesterStart || '').trim();
+    var match = raw.match(/^(\d{4})-(\d{1,2})/);
+    if (match) {
+      var month = Number(match[2]);
+      if (month >= 1 && month <= 12) return semesterIndexOfMonth(Number(match[1]), month);
+    }
+    return semesterIndexOfMonth(2025, 9);
+  }
+
+  function semesterByIndex(index) {
+    var offset = index - semesterStartIndex();
+    if (offset < 0) {
+      return { index: index, label: '入学前', range: '' };
+    }
+    var grade = Math.floor(offset / 2);
+    var isSpring = offset % 2 === 1;
+    var gradeName = '大' + (GRADE_CN[grade] || String(grade + 1));
+    var academicYear = Math.floor(index / 2);
+    var range = isSpring
+      ? (academicYear + 1) + '.02 – ' + (academicYear + 1) + '.08'
+      : academicYear + '.09 – ' + (academicYear + 1) + '.01';
+    return { index: index, label: gradeName + (isSpring ? '下' : '上'), range: range };
+  }
+
+  // 把 front matter 里手写的学期（例如「大二上」）换算成学期编号；格式不对时返回 null
+  function explicitSemesterIndex(name) {
+    var match = String(name || '').trim().match(/^大([一二三四五六七八]|[1-8])([上下])$/);
+    if (!match) return null;
+    var grade = '一二三四五六七八'.indexOf(match[1]);
+    var gradeNum = grade >= 0 ? grade : Number(match[1]) - 1;
+    return semesterStartIndex() + gradeNum * 2 + (match[2] === '下' ? 1 : 0);
+  }
+
+  // 笔记的学期：优先用 front matter 的 semester 字段；没填（或格式不对）就按日期自动算
+  function semesterInfo(dateRaw, explicitName) {
+    var explicit = String(explicitName || '').trim();
+    var index = explicit ? explicitSemesterIndex(explicit) : null;
+    if (index === null) {
+      var date = parseDate(dateRaw);
+      if (!date) return { index: null, label: '', range: '' };
+      var parts = dateParts(date);
+      index = semesterIndexOfMonth(Number(parts.year), Number(parts.month));
+    }
+    return semesterByIndex(index);
+  }
+
+  function currentSemester() {
+    var parts = dateParts(new Date());
+    return semesterByIndex(semesterIndexOfMonth(Number(parts.year), Number(parts.month)));
+  }
+
   function markdownToText(markdown) {
     return String(markdown || '')
       .replace(/```[\s\S]*?```/g, ' ')
@@ -1125,6 +1192,7 @@
       date: date,
       dateLabel: formatDate(date, 'short'),
       timestamp: dateTimestamp(date),
+      semester: semesterInfo(date, scalar(data.semester).trim()),
       cover: cover,
       coverUrl: resolveImageUrl(cover, file.path),
       tags: splitTags(data.tags),
@@ -1239,6 +1307,11 @@
     excerpt: excerpt,
     resolveImageUrl: resolveImageUrl,
     normalizeProjectLink: normalizeProjectLink,
+    // 学期归属（笔记按学期分组用）
+    semesterInfo: semesterInfo,
+    semesterByIndex: semesterByIndex,
+    semesterStartIndex: semesterStartIndex,
+    currentSemester: currentSemester,
     // 下面几个主要给自动化测试和调试用
     parseMarkdownFile: parseMarkdownFile,
     parseYaml: parseYaml,
