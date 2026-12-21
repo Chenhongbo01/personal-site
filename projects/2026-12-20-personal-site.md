@@ -28,7 +28,7 @@ description: |
 
   ## 我做了什么
 
-  - 用纯 HTML / CSS / JavaScript 搭出首页、笔记、项目、书架、现在、留言和关于页面；
+  - 用纯 HTML / CSS / JavaScript 搭出首页、笔记、项目、现在、留言和关于页面；
   - 笔记和项目内容放在仓库的 Markdown 文件里，页面通过 GitHub API 读取并渲染；
   - 接入 Decap CMS 后台，可以像写博客一样在线发布内容；
   - 加上标签筛选、全文搜索、暗色模式、RSS 订阅和留言板等小功能。
