@@ -871,7 +871,266 @@
     return '<a class="btn btn--outline btn--small" href="' + esc(href) + '">' + esc(label) + '</a>';
   }
 
-  // 渲染附件 PDF 按钮列表：attachments 为 [{title, url}]，没有附件时隐藏整个区块
+  // ------------------------------------------------------------------
+  // 附件 PDF：在线预览 / 分享 / 下载
+  // ------------------------------------------------------------------
+
+  var pdfViewerEls = null;
+  var pdfViewerLastFocus = null;
+  var pdfViewerLoadTimer = null;
+  var pdfToastTimer = null;
+
+  function pdfFileName(url, title) {
+    var name = '';
+    try {
+      var path = String(url || '').split('#')[0].split('?')[0];
+      name = decodeURIComponent(path.substring(path.lastIndexOf('/') + 1));
+    } catch (e) {
+      name = '';
+    }
+    if (!name || !/\.pdf$/i.test(name)) {
+      name = String(title || '学习资料')
+        .replace(/\s*PDF\s*$/i, '')
+        .replace(/[\\/:*?"<>|]+/g, ' ')
+        .trim() || '学习资料';
+      name += '.pdf';
+    }
+    return name;
+  }
+
+  function showPdfToast(message) {
+    var toast = byId('pdf-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'pdf-toast';
+      toast.className = 'pdf-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(pdfToastTimer);
+    pdfToastTimer = window.setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2600);
+  }
+
+  function ensurePdfViewer() {
+    if (pdfViewerEls) return pdfViewerEls;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'pdf-modal';
+    wrap.id = 'pdf-viewer';
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="pdf-modal-backdrop" data-pdf-close></div>' +
+      '<div class="pdf-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">' +
+        '<header class="pdf-modal-head">' +
+          '<div class="pdf-modal-heading">' +
+            '<span class="attachment-icon" aria-hidden="true">PDF</span>' +
+            '<h2 class="pdf-modal-title" id="pdf-modal-title"></h2>' +
+          '</div>' +
+          '<div class="pdf-modal-actions">' +
+            '<a class="btn btn--outline btn--small" id="pdf-modal-open" target="_blank" rel="noopener noreferrer">新窗口打开</a>' +
+            '<a class="btn btn--primary btn--small" id="pdf-modal-download" href="#" download>下载</a>' +
+            '<button class="pdf-modal-close" type="button" aria-label="关闭预览" data-pdf-close>×</button>' +
+          '</div>' +
+        '</header>' +
+        '<div class="pdf-modal-body">' +
+          '<iframe class="pdf-modal-frame" id="pdf-modal-frame" title="PDF 在线预览"></iframe>' +
+          '<div class="pdf-modal-loading" id="pdf-modal-loading">' +
+            '<span class="loading-mark" aria-hidden="true"></span>' +
+            '<span>正在加载 PDF…</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="pdf-modal-hint">如果预览没有显示，请点击“新窗口打开”；也可以直接下载到本地查看。</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    pdfViewerEls = {
+      root: wrap,
+      title: byId('pdf-modal-title'),
+      frame: byId('pdf-modal-frame'),
+      loading: byId('pdf-modal-loading'),
+      open: byId('pdf-modal-open'),
+      download: byId('pdf-modal-download')
+    };
+
+    wrap.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('[data-pdf-close]')) {
+        closePdfViewer();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && pdfViewerEls && !pdfViewerEls.root.hidden) {
+        closePdfViewer();
+      }
+    });
+
+    pdfViewerEls.frame.addEventListener('load', function () {
+      if (pdfViewerEls.frame.getAttribute('src')) {
+        window.clearTimeout(pdfViewerLoadTimer);
+        pdfViewerEls.loading.classList.add('is-hidden');
+      }
+    });
+
+    pdfViewerEls.download.addEventListener('click', function (event) {
+      event.preventDefault();
+      downloadPdf(pdfViewerEls.download.getAttribute('href'), pdfViewerEls.title.textContent, pdfViewerEls.download);
+    });
+
+    return pdfViewerEls;
+  }
+
+  function openPdfViewer(url, title, trigger) {
+    if (!url) return;
+    var els = ensurePdfViewer();
+    pdfViewerLastFocus = trigger || document.activeElement;
+    els.title.textContent = title || 'PDF 预览';
+    els.open.setAttribute('href', url);
+    els.download.setAttribute('href', url);
+    els.download.setAttribute('download', pdfFileName(url, title));
+    els.loading.classList.remove('is-hidden');
+    els.root.hidden = false;
+    document.body.classList.add('pdf-modal-open');
+    els.frame.setAttribute('src', url);
+
+    window.clearTimeout(pdfViewerLoadTimer);
+    pdfViewerLoadTimer = window.setTimeout(function () {
+      if (!els.root.hidden) els.loading.classList.add('is-hidden');
+    }, 7000);
+
+    window.setTimeout(function () {
+      var closeBtn = els.root.querySelector('.pdf-modal-close');
+      if (closeBtn && !els.root.hidden) closeBtn.focus();
+    }, 30);
+  }
+
+  function closePdfViewer() {
+    if (!pdfViewerEls || pdfViewerEls.root.hidden) return;
+    window.clearTimeout(pdfViewerLoadTimer);
+    pdfViewerEls.root.hidden = true;
+    pdfViewerEls.frame.removeAttribute('src');
+    document.body.classList.remove('pdf-modal-open');
+    if (pdfViewerLastFocus && typeof pdfViewerLastFocus.focus === 'function') {
+      pdfViewerLastFocus.focus();
+    }
+    pdfViewerLastFocus = null;
+  }
+
+  function copyPdfLink(url) {
+    function fallback() {
+      var input = document.createElement('textarea');
+      input.value = url;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.top = '-1000px';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(input);
+      if (ok) showPdfToast('PDF 链接已复制，可以粘贴分享了');
+      else window.prompt('复制下面的 PDF 链接分享：', url);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showPdfToast('PDF 链接已复制，可以粘贴分享了');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function sharePdf(url, title) {
+    var label = title || 'PDF 学习资料';
+    if (navigator.share) {
+      navigator.share({ title: label, text: label, url: url }).catch(function (error) {
+        if (error && error.name === 'AbortError') return;
+        copyPdfLink(url);
+      });
+      return;
+    }
+    copyPdfLink(url);
+  }
+
+  function downloadPdf(url, title, trigger) {
+    if (!url) return;
+    var filename = pdfFileName(url, title);
+    var originalText = '';
+    if (trigger) {
+      originalText = trigger.textContent;
+      trigger.textContent = '下载中…';
+      trigger.classList.add('is-busy');
+      trigger.setAttribute('aria-busy', 'true');
+    }
+
+    function resetTrigger() {
+      if (!trigger) return;
+      trigger.textContent = originalText || '下载';
+      trigger.classList.remove('is-busy');
+      trigger.removeAttribute('aria-busy');
+    }
+
+    fetch(url, { mode: 'cors' }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.blob();
+    }).then(function (blob) {
+      var objectUrl = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(function () {
+        URL.revokeObjectURL(objectUrl);
+      }, 15000);
+      resetTrigger();
+      showPdfToast('已开始下载：' + filename);
+    }).catch(function () {
+      resetTrigger();
+      openPdfViewer(url, title, trigger);
+      showPdfToast('直接下载失败，已打开预览，可在预览窗口中保存 PDF');
+    });
+  }
+
+  function findPdfAction(node, boundary) {
+    while (node && node !== boundary) {
+      if (node.nodeType === 1 && node.hasAttribute('data-pdf-action')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function bindAttachmentActions(listEl) {
+    if (listEl.getAttribute('data-pdf-actions') === '1') return;
+    listEl.setAttribute('data-pdf-actions', '1');
+    listEl.addEventListener('click', function (event) {
+      var actionEl = findPdfAction(event.target, listEl);
+      if (!actionEl) return;
+      var action = actionEl.getAttribute('data-pdf-action');
+      var url = actionEl.getAttribute('data-url');
+      var title = actionEl.getAttribute('data-title') || 'PDF 学习资料';
+      if (!url) return;
+      event.preventDefault();
+      if (action === 'preview') openPdfViewer(url, title, actionEl);
+      else if (action === 'share') sharePdf(url, title);
+      else if (action === 'download') downloadPdf(url, title, actionEl);
+    });
+  }
+
+  // 渲染附件 PDF 列表（在线预览 / 分享 / 下载）：attachments 为 [{title, url}]，没有附件时隐藏整个区块
   function renderAttachments(sectionEl, listEl, attachments) {
     if (!sectionEl || !listEl) return;
     var list = Array.isArray(attachments) ? attachments.filter(function (a) {
@@ -883,14 +1142,25 @@
       return;
     }
     listEl.innerHTML = list.map(function (a) {
-      var label = a.title || '查看 PDF';
-      return '<a class="btn btn--outline btn--small attachment-item" href="' + esc(a.url) +
-        '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="attachment-icon" aria-hidden="true">PDF</span>' +
-        '<span class="attachment-name">' + esc(label) + '</span>' +
-        '<span class="attachment-open" aria-hidden="true">↗</span>' +
-      '</a>';
+      var label = a.title || 'PDF 学习资料';
+      var url = a.url;
+      var filename = pdfFileName(url, label);
+      var dataAttrs = ' data-url="' + esc(url) + '" data-title="' + esc(label) + '"';
+      return '<div class="attachment-item">' +
+        '<div class="attachment-main">' +
+          '<span class="attachment-icon" aria-hidden="true">PDF</span>' +
+          '<span class="attachment-name" title="' + esc(label) + '">' + esc(label) + '</span>' +
+        '</div>' +
+        '<div class="attachment-actions">' +
+          '<button type="button" class="attachment-action attachment-action--primary" data-pdf-action="preview"' + dataAttrs + '>在线预览</button>' +
+          '<button type="button" class="attachment-action" data-pdf-action="share"' + dataAttrs + '>分享</button>' +
+          '<a class="attachment-action" data-pdf-action="download"' + dataAttrs +
+            ' href="' + esc(url) + '" download="' + esc(filename) +
+            '" target="_blank" rel="noopener noreferrer">下载</a>' +
+        '</div>' +
+      '</div>';
     }).join('');
+    bindAttachmentActions(listEl);
     sectionEl.hidden = false;
   }
 
