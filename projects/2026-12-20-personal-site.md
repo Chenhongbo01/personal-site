@@ -1,12 +1,32 @@
 ---
-title: personal-site
+title: "这个网站是怎么搭起来的"
 date: 2026-12-20
-tags: [网页, 个人网站]
+tags: [网页, 个人网站, 前端]
 link: https://github.com/Chenhongbo01/personal-site
 description: "一个纯静态的个人网站：纯 HTML、CSS 和原生 JavaScript，没有框架和构建步骤；内容用 Decap CMS 在线编辑、保存在 GitHub，由 Netlify 自动部署。"
 ---
 
-这是我现在这个网站本身，也是我第一个用 AI 辅助搭建的个人站点。
+这是我现在这个网站本身，也是我第一个用 AI 辅助搭建的个人站点。这里记录这个网站的结构、搭建方式和已经具备的功能。
+
+## 技术栈
+
+- **HTML + CSS + 原生 JavaScript**，没有框架，也没有打包工具；
+- 内容保存在 GitHub 仓库的 Markdown 文件里；
+- 用 **Decap CMS** 在后台在线编辑，保存后提交到 GitHub；
+- 由 **Netlify** 自动部署。
+
+## 内容是怎么读取的
+
+访客打开笔记列表或详情页时，浏览器通过 GitHub 的公开 API 读取 `notes/` 下的 `.md` 文件，再由 `assets/js/content.js` 解析 front matter 和 Markdown 并渲染成页面。所以发布新笔记不用改任何代码，也不需要重新上传页面。
+
+## 已经具备的功能
+
+- 笔记 / 项目的标签筛选、全文搜索和日期排序；
+- 笔记按学期整理（大一上、大一下、大二上、大二下……），支持按学期筛选；
+- 笔记详情页的上一篇 / 下一篇导航；
+- 暗色模式、图片懒加载、回到顶部、移动端菜单；
+- 首页技能、时间线、简历下载、GitHub 仓库与语言分布；
+- Giscus 评论和留言板（配置后启用）、RSS 订阅、站点统计。
 
 ## 我做了什么
 
