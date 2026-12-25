@@ -12,7 +12,7 @@ const TIME_ZONE = 'Asia/Shanghai';
 
 function readConfig() {
   const text = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
-  const siteUrl = (text.match(/siteUrl:\s*"([^"]+)"/) || [])[1] || 'https://we-come.netlify.app';
+  const siteUrl = (text.match(/siteUrl:\s*"([^"]+)"/) || [])[1] || 'https://chenhongbo01.github.io/personal-site';
   const profileBlock = (text.match(/profile:\s*\{[\s\S]*?\n\s*\},/) || [''])[0];
   const name = (profileBlock.match(/name:\s*"([^"]+)"/) || [])[1] || 'Chen Hongbo';
   const tagline = (profileBlock.match(/tagline:\s*"([^"]+)"/) || [])[1] || '学习笔记';

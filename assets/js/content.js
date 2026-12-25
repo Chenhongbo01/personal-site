@@ -102,9 +102,20 @@
 
   // 站点自己（Netlify / 本地服务）就能提供仓库里的图片、PDF 等文件，
   // 用同源地址比 raw.githubusercontent.com 更稳定（后者在部分网络下打不开）。
-  // 路径以站点根目录为基准，例如 images/uploads/a.jpg -> /images/uploads/a.jpg。
+  // 路径按站点根目录处理，并自动兼容 GitHub Pages 子路径（如 /personal-site/）。
   function siteFileUrl(path) {
-    return '/' + encodePath(String(path || '').replace(/^\/+/, ''));
+    var base = '/';
+    var siteUrl = (window.SITE_CONFIG && window.SITE_CONFIG.siteUrl) || '';
+    try {
+      if (siteUrl.indexOf('://') !== -1) {
+        var pathname = new URL(siteUrl).pathname;
+        while (pathname.length > 1 && pathname.charAt(pathname.length - 1) === '/') pathname = pathname.slice(0, -1);
+        if (pathname && pathname !== '/') base = pathname + '/';
+      }
+    } catch (error) {}
+    var p = String(path || '');
+    while (p.charAt(0) === '/') p = p.slice(1);
+    return base + encodePath(p);
   }
 
   function apiUrl(path) {

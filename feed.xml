@@ -2,16 +2,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Chen Hongbo · 记录学习，也记录创造。</title>
-    <link>https://we-come.netlify.app/notes/index.html</link>
-    <atom:link href="https://we-come.netlify.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <link>https://chenhongbo01.github.io/personal-site/notes/index.html</link>
+    <atom:link href="https://chenhongbo01.github.io/personal-site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Chen Hongbo 的学习笔记，内容持续更新。</description>
     <language>zh-CN</language>
     <lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
     <!-- 本文件由 scripts/build-feed.mjs 根据 notes/*.md 自动生成，请勿手动编辑。 -->
     <item>
       <title>C语言程序设计课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-C%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《C 语言程序设计（大一上）》全书知识点总结，共 52 页、28 幅课件配图，依据刘关玉老师 2025 年秋季学期微助教课件（12 个课件、558 页）整理，覆盖从 C 语言概述到文件操作的 9 章内容。 覆盖内容 - 第 1 章 C 语言概述与算法初步 - 第 2 章 数据类型、运算符与顺序结构 - 第 3 章 选择结构程序设计 - 第 4 章 循环结构程序设计 - 第 5 章 利用数组处理批量数据 - 第 6 章 用函数实现模块化设计 - 第 7 章 善于利用指针 - 第 8 章 用户自定义数据类型 - 第 9 章 文件的输入输出 笔记结构 每章按“语法规则 → 执行过程 → 典型代码 → 易错提醒”编排，流程图、内存示意图和链表图直接采用课件原图，代码统一用等宽字体排版；书末附录包含语法速查、典型程</description>
       <category>C语言</category>
@@ -20,8 +20,8 @@
     </item>
     <item>
       <title>固体物理基础 课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《固体物理基础》全书知识点总结，共 14 页，依据微助教课堂正式课件整理；习题集和复习指南未纳入正文。 覆盖内容 - 第 1 章 晶体结构 - 第 2 章 晶格振动 - 第 4 章 能带理论 - 附录 公式速查与易错清单 笔记结构 每章按“概念 → 规律 → 公式 → 图像 → 易错提醒”编排，配有立方格子、离子晶体、倒格子、格波色散、能带填充等结构图与曲线图；文末附公式速查表和高频易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>固体物理</category>
@@ -29,8 +29,8 @@
     </item>
     <item>
       <title>大学物理（上）课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《大学物理（上）》全书知识点总结，共 66 页、43 幅课件配图，依据李文华老师《大学物理1-电子3+4》26 份课件（第 1—8 章）整理，对应大一下学期课程。 覆盖内容 - 第 1 章 质点运动学 - 第 2 章 质点动力学 - 第 3 章 刚体定轴转动 - 第 4 章 气体动理论 - 第 5 章 热力学基础 - 第 6 章 机械振动 - 第 7 章 机械波 - 第 8 章 波动光学 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，例题标注对应课件例题；书末附录包含公式速查表、10 类典型题型解题方法和 18 条考前易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>大学物理</category>
@@ -38,8 +38,8 @@
     </item>
     <item>
       <title>概率论与数理统计课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《概率论与数理统计》全书知识点总结，共 53 页、20 幅课件配图。依据 2026 年秋季学期雨课堂王琳老师课件（17 次课、32 个课件，覆盖第 1—5 章概率论部分）整理，并参照盛骤《概率论与数理统计》补全第一章第一节等课件未上传的衔接内容。 覆盖内容 - 第 1 章 随机事件及其概率 - 第 2 章 随机变量及其分布 - 第 3 章 随机向量 - 第 4 章 随机变量的数字特征 - 第 5 章 大数定律与中心极限定理 笔记结构 每章按“概念 → 分布 → 公式 → 典型例题 → 易错提醒”编排，附录包含常用公式速查表、典型题型解题方法与 20 条考前易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>概率论与数理统计</category>
@@ -47,8 +47,8 @@
     </item>
     <item>
       <title>电路课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E7%94%B5%E8%B7%AF%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E7%94%B5%E8%B7%AF%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E7%94%B5%E8%B7%AF%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E7%94%B5%E8%B7%AF%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《电路（大一下）》全书知识点总结，共 50 页、41 幅课件配图，依据吴艳杰老师 2026 年春季学期微助教课件（25 个课件、499 页）及《电路》教材整理，按课件实际讲授范围覆盖第 1—4 章、第 6—10 章和第 12 章。 覆盖内容 - 第 1 章 电路模型和电路定律 - 第 2 章 电阻电路的等效变换 - 第 3 章 电阻电路的一般分析 - 第 4 章 电路定理 - 第 6 章 储能元件 - 第 7 章 一阶电路的时域分析 - 第 8 章 相量法 - 第 9 章 正弦稳态电路的分析 - 第 10 章 含有耦合电感的电路 - 第 12 章 三相电路 笔记结构 每章按“概念 → 分析方法 → 公式 → 典型例题 → 易错提醒”编排，电路图与相量图直接采用课件原图；书末附录包含全书公式速查、典型题型与</description>
       <category>电路</category>
@@ -56,8 +56,8 @@
     </item>
     <item>
       <title>线性代数课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《线性代数（大二上）》全书知识点总结，共 56 页、18 幅教材式示意图，以《新工科数学基础 三 线性代数及 Python 实现》（王振友、陈学松、李锋编，机械工业出版社）章节目录为纲，覆盖第 1～5 章及书末公式速查、题型路线、Python 速查与易错清单。 覆盖内容 - 第 1 章 行列式 - 第 2 章 矩阵及其运算 - 第 3 章 线性方程组的解 - 第 4 章 向量组的相关性及向量空间 - 第 5 章 相似矩阵及二次型 - 附录 公式速查、典型题型、Python 速查、易错清单 笔记结构 每章按“概念 → 定理 / 公式 → 典型例题 → 易错提醒”编排，配图对应知识点绘制；每章末附本章小结、易错清单与 Python 代码，书末附录提供全书公式速查表、典型题型解题路线、NumPy 常用函数和考前</description>
       <category>线性代数</category>
@@ -65,8 +65,8 @@
     </item>
     <item>
       <title>高等数学（上）课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8A%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了同济大学《高等数学》第七版上册全书知识点总结，共 46 页、26 幅原创图表，对应大一上学期（第 1—7 章）。 覆盖内容 - 第 1 章 函数与极限 - 第 2 章 导数与微分 - 第 3 章 微分中值定理与导数的应用 - 第 4 章 不定积分 - 第 5 章 定积分 - 第 6 章 定积分的应用 - 第 7 章 微分方程 笔记结构 每章按“概念 → 定理 → 公式 → 典型例题 → 易错提醒”编排，章末附“本章方法速览”；书末附录包含公式速查表、题型—方法对照表和高频易错清单。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>高等数学</category>
@@ -74,8 +74,8 @@
     </item>
     <item>
       <title>高等数学（下）课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-21-%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了同济大学《高等数学》第七版下册全书知识点总结，共 42 页、27 幅原创图表，对应大一下学期（第 8—12 章）。 覆盖内容 - 第 8 章 向量代数与空间解析几何 - 第 9 章 多元函数微分法及其应用 - 第 10 章 重积分 - 第 11 章 曲线积分与曲面积分 - 第 12 章 无穷级数 笔记结构 每章按“概念 → 定理 → 公式 → 典型例题 → 易错提醒”编排，章末附“本章方法速览”；书末附录包含向量与曲面总表、四大积分与三大公式对照、级数审敛流程和高频易错清单。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>高等数学</category>
@@ -83,8 +83,8 @@
     </item>
     <item>
       <title>大学物理（下）课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-20-%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E4%B8%8B%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《大学物理（下）》全书知识点总结，共 66 页，依据 2026 年秋季学期课件和范仰才《大学物理教程》整理。 覆盖内容 - 第 11 章 真空中的静电场 - 第 12 章 导体和电介质中的静电场 - 第 13 章 稳恒电流的磁场 - 第 14 章 电磁感应 电磁场 - 第 15 章 狭义相对论基础 - 第 16 章 量子物理基础 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，文末附全书常用物理常数、电磁学与量子物理公式总表、典型题型解题方法和考前易错概念辨析。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>大学物理</category>
@@ -92,8 +92,8 @@
     </item>
     <item>
       <title>模拟电子技术基础课程笔记</title>
-      <link>https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
-      <guid isPermaLink="true">https://we-come.netlify.app/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
+      <link>https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</link>
+      <guid isPermaLink="true">https://chenhongbo01.github.io/personal-site/notes/note.html?file=2026-12-20-%E6%A8%A1%E6%8B%9F%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0.md</guid>
       <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
       <description>整理了《模拟电子技术基础（第六版）》全书知识点总结，共 53 页、61 幅插图。 覆盖内容 - 第 0 章 绪论 - 第 1 章 常用半导体器件 - 第 2 章 基本放大电路 - 第 3 章 集成运算放大电路 - 第 4 章 放大电路的频率响应 - 第 5 章 放大电路中的反馈 - 第 6 章 信号的运算和处理 - 第 7 章 波形的发生和信号的转换 - 第 8 章 功率放大电路 - 第 9 章 直流电源 - 第 10 章 模拟电子电路读图 笔记结构 每章按“概念 → 规律 → 公式 → 典型例题 → 易错提醒”编排，附录包含核心公式与易错清单。 点击页面上的附件按钮即可查看或下载 PDF。</description>
       <category>模拟电子技术</category>

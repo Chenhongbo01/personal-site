@@ -10,7 +10,7 @@
  */
 window.SITE_CONFIG = {
   // 站点公开访问地址（用于 Open Graph / RSS 等需要绝对链接的地方，末尾不要加斜杠）
-  siteUrl: "https://we-come.netlify.app",
+  siteUrl: "https://chenhongbo01.github.io/personal-site",
 
   // ===== GitHub 仓库信息（和 admin/config.yml 里的 repo 保持一致）=====
   repo: {
