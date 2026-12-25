@@ -20,7 +20,7 @@ jobs:
           const path = require('path');
           const oldUrl = 'https://we-come.netlify.app';
           const newUrl = 'https://chenhongbo01.github.io/personal-site';
-          const skipDirs = new Set(['.git', 'node_modules']);
+          const skipDirs = new Set(['.git', 'node_modules', '.github']);
           function walk(dir) {
             let out = [];
             for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,7 +31,7 @@ jobs:
             }
             return out;
           }
-          const exts = new Set(['.html', '.xml', '.txt', '.js', '.mjs', '.yml', '.md', '.typ', '.json']);
+          const exts = new Set(['.html', '.xml', '.txt', '.js', '.mjs', '.md', '.typ', '.json']);
           let changed = 0;
           for (const file of walk('.')) {
             if (!exts.has(path.extname(file))) continue;
